@@ -4,887 +4,208 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>News & Events - RAHAMA Girl Child & Women Empowerment Initiative</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="mobile-patch.css">
-  <link rel="stylesheet" href="rahama-complete-fixes.css" />
-  
-  
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-  
-  <!-- SEO Meta Tags -->
   <meta name="description" content="Stay updated with RAHAMA's latest news, events, blog posts, documentaries, and job opportunities. Read impact stories and join our community programs." />
   <meta name="keywords" content="RAHAMA news, NGO events, blog posts, impact stories, job vacancies Nigeria, health fair Kano" />
-  
-  <!-- Canonical URL -->
   <link rel="canonical" href="https://rgcweinigeria.org/news-events.html" />
-  
-  <!-- Favicon -->
+  <meta property="og:title" content="News & Events - RAHAMA Girl Child & Women Empowerment Initiative" />
+  <meta property="og:description" content="Stay updated with RAHAMA's latest news, events, blog posts, documentaries, and job opportunities. Read impact stories and join our community programs." />
+  <meta property="og:image" content="https://rgcweinigeria.org/RAHAMA%20Empowerment%20Logo%20Design%20(3).png" />
+  <meta property="og:url" content="https://rgcweinigeria.org/news-events.html" />
   <link rel="icon" type="image/png" href="RAHAMA Empowerment Logo Design (3).png" />
-  
-  <!-- Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  
-  <style>
-    /* News & Events Page Specific Styles */
-    
-    .news-events-intro {
-      padding: 3rem 5%;
-      background: var(--bg-light);
-      text-align: center;
-    }
-    
-    .news-events-intro h2 {
-      font-size: 2.2rem;
-      color: var(--primary-dark);
-      margin-bottom: 1rem;
-    }
-    
-    .news-events-intro p {
-      max-width: 800px;
-      margin: 0 auto;
-      font-size: 1.2rem;
-      line-height: 1.8;
-      color: var(--text-secondary);
-    }
-    
-    /* Filter Tags */
-    .news-filters {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-      padding: 2rem 5%;
-      background: var(--bg-white);
-    }
-    
-    .filter-tag {
-      padding: 0.7rem 1.8rem;
-      background: white;
-      border: 2px solid var(--border-light);
-      border-radius: 25px;
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--text-primary);
-      transition: all 0.3s ease;
-      font-family: 'Montserrat', sans-serif;
-    }
-    
-    .filter-tag:hover {
-      border-color: var(--primary-color);
-      background: var(--primary-light);
-      color: white;
-    }
-    
-    .filter-tag.active {
-      background: var(--primary-color);
-      color: white;
-      border-color: var(--primary-color);
-    }
-    
-    /* News Grid */
-    .news-events-grid {
-      padding: 3rem 5%;
-      background: var(--bg-white);
-    }
-    
-    .news-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-      gap: 2.5rem;
-      max-width: 1400px;
-      margin: 0 auto;
-    }
-    
-    /* Enhanced News Card */
-    .news-card {
-      background: white;
-      border-radius: 15px;
-      overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-      transition: all 0.3s ease;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-    
-    .news-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 12px 35px rgba(0,0,0,0.15);
-    }
-    
-    .news-card-image {
-      position: relative;
-      height: 250px;
-      overflow: hidden;
-    }
-    
-    .news-card-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.3s ease;
-    }
-    
-    .news-card:hover .news-card-image img {
-      transform: scale(1.05);
-    }
-    
-    /* Category Badge */
-    .news-category {
-      position: absolute;
-      top: 1rem;
-      left: 1rem;
-      padding: 0.5rem 1.2rem;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      backdrop-filter: blur(10px);
-      z-index: 2;
-    }
-    
-    .category-job {
-      background: rgba(239, 68, 68, 0.9);
-      color: white;
-    }
-    
-    .category-event {
-      background: rgba(59, 130, 246, 0.9);
-      color: white;
-    }
-    
-    .category-campaign {
-      background: rgba(34, 197, 94, 0.9);
-      color: white;
-    }
-    
-    .category-blog {
-      background: rgba(168, 85, 247, 0.9);
-      color: white;
-    }
-    
-    .category-documentary {
-      background: rgba(236, 72, 153, 0.9);
-      color: white;
-    }
-    
-    .category-news {
-      background: rgba(251, 146, 60, 0.9);
-      color: white;
-    }
-    
-    /* Date Badge */
-    .news-date {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      background: rgba(0, 0, 0, 0.7);
-      color: white;
-      padding: 0.5rem 1rem;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      backdrop-filter: blur(10px);
-    }
-    
-    .news-card-content {
-      padding: 2rem;
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-    }
-    
-    .news-card-content h3 {
-      font-size: 1.5rem;
-      color: var(--primary-dark);
-      margin-bottom: 1rem;
-      line-height: 1.3;
-    }
-    
-    .news-card-content p {
-      color: var(--text-secondary);
-      line-height: 1.7;
-      margin-bottom: 1.5rem;
-      flex-grow: 1;
-    }
-    
-    .news-highlights {
-      background: var(--bg-light);
-      padding: 1rem 1.5rem;
-      border-radius: 10px;
-      margin-bottom: 1.5rem;
-    }
-    
-    .news-highlights ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-    
-    .news-highlights li {
-      padding: 0.5rem 0;
-      display: flex;
-      align-items: flex-start;
-      color: var(--text-primary);
-      font-size: 0.95rem;
-    }
-    
-    .news-highlights li::before {
-      content: "✓";
-      color: var(--success-green);
-      font-weight: 700;
-      margin-right: 0.8rem;
-      flex-shrink: 0;
-    }
-    
-    .news-highlights li strong {
-      color: var(--primary-color);
-    }
-    
-    /* Call to Action Button in News Card */
-    .news-cta {
-      display: inline-block;
-      padding: 0.9rem 2rem;
-      background: var(--accent-orange);
-      color: white;
-      border-radius: 25px;
-      font-weight: 600;
-      text-align: center;
-      transition: all 0.3s ease;
-      text-decoration: none;
-      align-self: flex-start;
-    }
-    
-    .news-cta:hover {
-      background: var(--primary-dark);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(230, 126, 80, 0.4);
-    }
-    
-    .news-cta i {
-      margin-left: 0.5rem;
-    }
-    
-    /* Urgent Tag */
-    .urgent-tag {
-      position: absolute;
-      top: -10px;
-      right: -10px;
-      background: #dc2626;
-      color: white;
-      padding: 0.5rem 1rem;
-      border-radius: 20px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      animation: pulse 2s infinite;
-      z-index: 3;
-    }
-    
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-    }
-    
-    /* Video Play Button Overlay */
-    .video-overlay {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 80px;
-      height: 80px;
-      background: rgba(230, 126, 80, 0.9);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 2;
-      transition: all 0.3s ease;
-    }
-    
-    .video-overlay i {
-      color: white;
-      font-size: 2rem;
-      margin-left: 5px;
-    }
-    
-    .news-card:hover .video-overlay {
-      background: var(--primary-dark);
-      transform: translate(-50%, -50%) scale(1.1);
-    }
-    
-    /* Empty State */
-    .no-results {
-      text-align: center;
-      padding: 4rem 2rem;
-      color: var(--text-secondary);
-    }
-    
-    .no-results i {
-      font-size: 4rem;
-      color: var(--primary-light);
-      margin-bottom: 1rem;
-    }
-    
-    .no-results h3 {
-      font-size: 1.5rem;
-      color: var(--text-primary);
-      margin-bottom: 0.5rem;
-    }
-    
-    /* Responsive */
-    @media (max-width: 768px) {
-      .news-grid {
-        grid-template-columns: 1fr;
-      }
-      
-      .news-filters {
-        padding: 1.5rem 3%;
-      }
-      
-      .filter-tag {
-        padding: 0.6rem 1.2rem;
-        font-size: 0.9rem;
-      }
-      
-      .news-card-content {
-        padding: 1.5rem;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="rahama-green-gold.css" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Navigation Bar -->
-  <header>
-    <nav class="navbar">
-      <div class="logo">
-        <a href="index.html">
-          <img src="RAHAMA Empowerment Logo Design (3).png" alt="RAHAMA Logo" />
-        </a>
-      </div>
-      
-      <button class="mobile-menu-toggle" aria-label="Toggle navigation menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      
-      <ul class="nav-links">
+  <div class="topbar"><div class="wrap">
+    <a href="news-events.html" aria-current="page" style="color:#fff;font-weight:700">News &amp; Events</a><a href="contact.html">Contact Us</a>
+    <a href="https://rahamaorg.github.io/appraisal-system/" target="_blank" rel="noopener" class="staff">Staff Portal</a>
+  </div></div>
+
+  <header class="site"><div class="wrap">
+    <a href="index.html" class="logo"><img src="RAHAMA Empowerment Logo Design (3).png" alt="RAHAMA Girl Child &amp; Women Empowerment Initiative logo" /></a>
+    <nav class="main" id="mainNav" aria-label="Main">
+      <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="projects.html">Projects</a></li>
-        <li><a href="Donors-and-Partners.html">Donors & Partners</a></li>
+        <li><a href="Donors-and-Partners.html">Donors &amp; Partners</a></li>
         <li><a href="about.html">About Us</a></li>
-        <li><a href="news-events.html" class="active">News & Events</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-        <li><a href="donate.html" class="donate-menu">Donate</a></li>
+        <li><a href="stories.html">Stories</a></li>
+        <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-  </header>
+    <a href="donate.html" class="btn btn-gold header-donate">Donate</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><i class="fas fa-bars"></i></button>
+  </div></header>
 
-  <!-- Hero Section -->
-  <section class="hero small-hero">
-    <img src="WhatsApp Image 2024-10-11 at 15.25.44_a52a9319.jpg" alt="RAHAMA News and Events" class="hero-img" loading="eager">
-    <div class="hero-text">
-      <h1>News & Events</h1>
-      <p>Stay connected with our latest updates and opportunities</p>
-    </div>
-  </section>
-
-  <!-- Intro Section -->
-  <section class="news-events-intro">
-    <h2>What's Happening at RAHAMA</h2>
-    <p>
-      Stay informed about our latest programs, community events, impact stories, documentaries, blog posts, and career opportunities. 
-      Join us in making a difference across Nigeria.
-    </p>
-    <p style="margin-top: 1.5rem;">
-      <a href="stories.html" class="news-cta" style="text-decoration: none;">
-        Read Stories from the Field <i class="fas fa-feather-pointed"></i>
-      </a>
-    </p>
-  </section>
-
-  <!-- Filter Tags -->
-  <div class="news-filters">
-    <button class="filter-tag active" data-filter="all">All Updates</button>
-    <button class="filter-tag" data-filter="job">Job Openings</button>
-    <button class="filter-tag" data-filter="event">Events</button>
-    <button class="filter-tag" data-filter="campaign">Campaigns</button>
-    <button class="filter-tag" data-filter="blog">Blog Posts</button>
-    <button class="filter-tag" data-filter="documentary">Documentaries</button>
-    <button class="filter-tag" data-filter="news">News</button>
-  </div>
-
-  <!-- Main Content -->
-  <main class="news-events-grid">
-    <div class="news-grid">
-
-      <!-- Job: LGA Education Facilitators -->
-      <div class="news-card" data-category="job">
-        <div class="news-card-image">
-          <img src="Field Ofi.png" alt="LGA Education Facilitators Job Opening" loading="lazy" />
-          <span class="news-category category-job">Job Opening</span>
-          <span class="news-date"><i class="fas fa-calendar-alt"></i> Open Now</span>
-        </div>
-        <span class="urgent-tag">Urgent</span>
-        <div class="news-card-content">
-          <h3>Call for Applications: LGA Education & Community Engagement Facilitators!</h3>
-          <p>
-            RAHAMA is recruiting LGA Education and Protection Facilitators for the Girls' Education and Protection Program (GEPP) across selected LGAs in Kano State. 
-            This position plays a key role in supporting adolescent girls (ages 10–19) to enroll, stay, and thrive in school.
-          </p>
-          
-          <div class="news-highlights">
-            <ul>
-              <li><strong>LGAs:</strong> Ajingi, Bebeji, Bagwai, Dawakin Tofa, Madobi, Makoda, Kunchi, Sumaila, Shanono, Warawa</li>
-              <li><strong>Duration:</strong> 6 Months</li>
-              <li><strong>Program:</strong> Girls' Education and Protection Project (GEPP)</li>
-            </ul>
-          </div>
-          
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLScnwF3GwE6eSI_hzpV6e7Xa8V-8O0XBHa_Nz5CRjxagNANj1w/viewform?usp=dialog" target="_blank" class="news-cta" rel="noopener noreferrer">
-            Apply Now <i class="fas fa-arrow-right"></i>
-          </a>
-        </div>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="ph-text"><p class="kicker">News &amp; Events</p><h1>News &amp; Events</h1><p>Stay connected with our latest updates and opportunities</p></div>
+      <div class="ph-photo"><img src="photos/community-session-vests.jpg" alt="RAHAMA field staff in vests running a community session with women and children" /></div>
+    </section>
+    <section class="pad"><div class="wrap">
+      <div class="sec-head"><div><p class="kicker">Latest</p><h2>What's Happening at RAHAMA</h2></div><a href="stories.html" class="btn btn-gold">Read Stories from the Field <i class="fas fa-feather-pointed" aria-hidden="true"></i></a></div>
+      <p class="lead" style="margin-bottom:28px">Stay informed about our latest programs, community events, impact stories, documentaries, blog posts, and career opportunities. Join us in making a difference across Nigeria.</p>
+      <div class="chips" role="group" aria-label="Filter updates">
+        <button class="chip on" data-filter="all" aria-pressed="true">All Updates</button>
+        <button class="chip" data-filter="job" aria-pressed="false">Job Openings</button>
+        <button class="chip" data-filter="event" aria-pressed="false">Events</button>
+        <button class="chip" data-filter="campaign" aria-pressed="false">Campaigns</button>
+        <button class="chip" data-filter="blog" aria-pressed="false">Blog Posts</button>
+        <button class="chip" data-filter="documentary" aria-pressed="false">Documentaries</button>
+        <button class="chip" data-filter="news" aria-pressed="false">News</button>
       </div>
-
-      <!-- Blog: Health Fair Success Story -->
-      <div class="news-card" data-category="blog">
-          <div class="news-card-image">
-          <img src="canva.png" alt="One Woman, One Clinic, and a New Front Line Against TB" loading="lazy" />
-          <span class="news-category category-blog">Blog Post</span>
-          <span class="news-date"><i class="fas fa-calendar-alt"></i> Oct 30th 2026</span>
-        </div>
-        <div class="news-card-content">
-          <h3>One Woman, One Clinic, and a New Front Line Against TB</h3>
-          <p>
-        Every week, Rakiya Maitama walks the lanes of Riminkebbe, Inusawa, Zango and Dantamashe in Ungogo LGA, Kano. She stops at doorsteps, speaks with women in their compounds and gathers neighbours to talk about tuberculosis: the cough that lasts more than two weeks, the night sweats, and the fact that TB can be cured.
-          </p>
-          <div class="news-highlights">
-            <ul>
-            </ul>
+      <div class="cards" id="newsGrid">
+        <article class="card" data-category="blog">
+          <div class="ph"><span class="badge dark">Blog Post</span><span class="when"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 30/10/26</span><img src="canva.png" alt="One Woman, One Clinic, and a New Front Line Against TB" loading="lazy" /></div>
+          <div class="bd">
+            <h3>One Woman, One Clinic, and a New Front Line Against TB</h3>
+            <p>Every week, Rakiya Maitama walks the lanes of Riminkebbe, Inusawa, Zango and Dantamashe in Ungogo LGA, Kano. She stops at doorsteps, speaks with women in their compounds and gathers neighbours to talk about tuberculosis: the cough that lasts more than two weeks, the night sweats, and the fact that TB can be cured.</p>
+            
+            <div class="row"><a href="https://rgcweinitiative.blogspot.com/2026/10/one-woman-one-clinic-and-new-front-line.html" target="_blank" rel="noopener noreferrer" class="btn btn-line">Read Full Story <i class="fas fa-book-open" aria-hidden="true"></i></a></div>
           </div>
-<a href="https://rgcweinitiative.blogspot.com/2026/10/one-woman-one-clinic-and-new-front-line.html" target="_blank" class="news-cta" rel="noopener noreferrer">
-          Read Full Story <i class="fas fa-book-open"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- Blog: Empowering the Guardians of Education -->
-      <div class="news-card" data-category="blog">
-        <div class="news-card-image">
-          <img src="commitment.jpeg" alt="Empowering the Guardians of Education: Transforming Girls’ Futures in Kano State" loading="lazy" />
-          <span class="news-category category-blog">Blog Post</span>
-          <span class="news-date"><i class="fas fa-calendar-alt"></i> Feb 16th 2026</span>
-        </div>
-        <div class="news-card-content">
-          <h3>Empowering the Guardians of Education: Transforming Girls’ Futures in Kano State</h3>
-          <p>
-            The classroom is more than just a place of learning; for many adolescent girls in Kano State, it is a sanctuary. However, for a teacher to truly protect and empower their students, they need more than just a lesson plan, they need a shield of legal knowledge, a heart for mentorship, and a toolkit for protection.
-          </p>
-          
-          <div class="news-highlights">
-            <ul>
-              <li>50 People Trained</li>
-              <li>114 commitments made</li>
-               <li>10 LGAs: Ajingi, Bagwai, Bebeji, Dawakin Tofa, Ghari, Madobi, Makoda, Shanono, Sumaila & Warawa </li>
-            </ul>
+        </article>
+        <article class="card" data-category="blog">
+          <div class="ph"><span class="badge dark">Blog Post</span><span class="when"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 16/2/26</span><img src="commitment.jpeg" alt="Empowering the Guardians of Education: Transforming Girls’ Futures in Kano State" loading="lazy" /></div>
+          <div class="bd">
+            <h3>Empowering the Guardians of Education: Transforming Girls’ Futures in Kano State</h3>
+            <p>The classroom is more than just a place of learning; for many adolescent girls in Kano State, it is a sanctuary. However, for a teacher to truly protect and empower their students, they need more than just a lesson plan, they need a shield of legal knowledge, a heart for mentorship, and a toolkit for protection.</p>
+            <ul class="ticks"><li>50 People Trained</li><li>114 commitments made</li><li>10 LGAs: Ajingi, Bagwai, Bebeji, Dawakin Tofa, Ghari, Madobi, Makoda, Shanono, Sumaila &amp; Warawa</li></ul>
+            <div class="row"><a href="https://rgcweinitiative.blogspot.com/2026/04/empowering-guardians-of-education.html" target="_blank" rel="noopener noreferrer" class="btn btn-line">Read Full Story <i class="fas fa-book-open" aria-hidden="true"></i></a></div>
           </div>
-<a href="https://rgcweinitiative.blogspot.com/2026/04/empowering-guardians-of-education.html" target="_blank" class="news-cta" rel="noopener noreferrer">
-          Read Full Story <i class="fas fa-book-open"></i>
-          </a>
-        </div>
-      </div>
-      <div class="news-card" data-category="blog">
-        <div class="news-card-image">
-          <img src="Comitment Scroll.jpeg" alt="Leading the Change: When Tradition Meets the Future of Kano’s Girls" loading="lazy" />
-          <span class="news-category category-blog">Blog Post</span>
-          <span class="news-date"><i class="fas fa-calendar-alt"></i> Feb 16th 2026</span>
-        </div>
-        <div class="news-card-content">
-          <h3>Leading the Change: When Tradition Meets the Future of Kano’s Girls</h3>
-          <p>
-            In the heart of Kano State, a transformative shift is taking place. At the Tahir Guest Palace on February 10th, 2026, the atmosphere was charged with a rare blend of ancient tradition and modern urgency. This wasn't just another meeting; it was the moment the Girls Education and Protection Project (GEPP) of the Girls Opportunity Alliance, a program of Obama Foundation brought together the very custodians of our community norms, our traditional and religious leaders, to redefine the future for adolescent girls.
-          </p>
-          
-          <div class="news-highlights">
-            <ul>
-              <li>38 Participants Attended</li>
-              <li>19 Traditional and Religious Leaders signed the commitment scroll</li>
-            </ul>
+        </article>
+        <article class="card" data-category="blog">
+          <div class="ph"><span class="badge dark">Blog Post</span><span class="when"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 16/2/26</span><img src="Comitment Scroll.jpeg" alt="Leading the Change: When Tradition Meets the Future of Kano’s Girls" loading="lazy" /></div>
+          <div class="bd">
+            <h3>Leading the Change: When Tradition Meets the Future of Kano’s Girls</h3>
+            <p>In the heart of Kano State, a transformative shift is taking place. At the Tahir Guest Palace on February 10th, 2026, the atmosphere was charged with a rare blend of ancient tradition and modern urgency. This wasn't just another meeting; it was the moment the Girls Education and Protection Project (GEPP) of the Girls Opportunity Alliance, a program of Obama Foundation brought together the very custodians of our community norms, our traditional and religious leaders, to redefine the future for adolescent girls.</p>
+            <ul class="ticks"><li>38 Participants Attended</li><li>19 Traditional and Religious Leaders signed the commitment scroll</li></ul>
+            <div class="row"><a href="https://rgcweinitiative.blogspot.com/2026/02/leading-change-when-tradition-meets.html" target="_blank" rel="noopener noreferrer" class="btn btn-line">Read Full Story <i class="fas fa-book-open" aria-hidden="true"></i></a></div>
           </div>
-<a href="https://rgcweinitiative.blogspot.com/2026/02/leading-change-when-tradition-meets.html" target="_blank" class="news-cta" rel="noopener noreferrer">
-          Read Full Story <i class="fas fa-book-open"></i>
-          </a>
-        </div>
-      </div>
-      <div class="news-card" data-category="blog">
-        <div class="news-card-image">
-          <img src="IMG_7264.jpg" alt="Together We Took Charge of Our Health" loading="lazy" />
-          <span class="news-category category-blog">Blog Post</span>
-          <span class="news-date"><i class="fas fa-calendar-alt"></i> Sept 21, 2025</span>
-        </div>
-        <div class="news-card-content">
-          <h3>Together, We Took Charge of Our Health</h3>
-          <p>
-            There are moments when a community comes together and something truly powerful happens. Our recent health fair was one of those moments—a day filled with courage, awareness, and connection. Because of this collective effort, lives were touched in meaningful ways.
-          </p>
-          
-          <div class="news-highlights">
-            <ul>
-              <li>51 people now know their HIV status</li>
-              <li>101 received genotype results</li>
-              <li>95 discovered their blood group</li>
-              <li>71 screened for tuberculosis</li>
-              <li>23 local vendors showcased businesses</li>
-            </ul>
+        </article>
+        <article class="card" data-category="blog">
+          <div class="ph"><span class="badge dark">Blog Post</span><span class="when"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 21/9/25</span><img src="IMG_7264.jpg" alt="Together We Took Charge of Our Health" loading="lazy" /></div>
+          <div class="bd">
+            <h3>Together, We Took Charge of Our Health</h3>
+            <p>There are moments when a community comes together and something truly powerful happens. Our recent health fair was one of those moments—a day filled with courage, awareness, and connection. Because of this collective effort, lives were touched in meaningful ways.</p>
+            <ul class="ticks"><li>51 people now know their HIV status</li><li>101 received genotype results</li><li>95 discovered their blood group</li><li>71 screened for tuberculosis</li><li>23 local vendors showcased businesses</li></ul>
+            <div class="row"><a href="https://rgcweinitiative.blogspot.com/2025/09/together-we-took-charge-of-our-health.html" target="_blank" rel="noopener noreferrer" class="btn btn-line">Read Full Story <i class="fas fa-book-open" aria-hidden="true"></i></a></div>
           </div>
-          
-          <a href="https://rgcweinitiative.blogspot.com/2025/09/together-we-took-charge-of-our-health.html" target="_blank" class="news-cta" rel="noopener noreferrer">
-            Read Full Story <i class="fas fa-book-open"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- Blog: Hauwa's Story -->
-      <div class="news-card" data-category="blog">
-        <div class="news-card-image">
-          <img src="hauwastory.jpg" alt="Hauwa's Story of Strength" loading="lazy" />
-          <span class="news-category category-blog">Blog Post</span>
-          <span class="news-date"><i class="fas fa-calendar-alt"></i> Aug 29, 2025</span>
-        </div>
-        <div class="news-card-content">
-          <h3>Disability ≠ Inability: Hauwa's Story of Strength and Faith</h3>
-          <p>
-            At RAHAMA, we celebrate voices that inspire change, resilience, and hope. Meet Hauwa Uwaisu Abdulhameed (Jiddah's Delicacy), a remarkable woman living with a disability who continues to break barriers and redefine what it means to be capable.
-          </p>
-          
-          <div class="news-highlights">
-            <ul>
-              <li>NCE qualification in English and Geography</li>
-              <li>Educator at Islamiyya school</li>
-              <li>Small business owner</li>
-              <li>Living independently with dignity</li>
-            </ul>
+        </article>
+        <article class="card" data-category="blog">
+          <div class="ph"><span class="badge dark">Blog Post</span><span class="when"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 29/8/25</span><img src="hauwastory.jpg" alt="Hauwa's Story of Strength" loading="lazy" /></div>
+          <div class="bd">
+            <h3>Disability ≠ Inability: Hauwa's Story of Strength and Faith</h3>
+            <p>At RAHAMA, we celebrate voices that inspire change, resilience, and hope. Meet Hauwa Uwaisu Abdulhameed (Jiddah's Delicacy), a remarkable woman living with a disability who continues to break barriers and redefine what it means to be capable.</p>
+            <ul class="ticks"><li>NCE qualification in English and Geography</li><li>Educator at Islamiyya school</li><li>Small business owner</li><li>Living independently with dignity</li></ul>
+            <div class="row"><a href="https://rgcweinitiative.blogspot.com/2025/08/disability-inability-hauwas-story-of.html" target="_blank" rel="noopener noreferrer" class="btn btn-line">Read Full Story <i class="fas fa-book-open" aria-hidden="true"></i></a></div>
           </div>
-          
-          <a href="https://rgcweinitiative.blogspot.com/2025/08/disability-inability-hauwas-story-of.html" target="_blank" class="news-cta" rel="noopener noreferrer">
-            Read Full Story <i class="fas fa-book-open"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- Event: Health Fair (Past) -->
-      <div class="news-card" data-category="event">
-        <div class="news-card-image">
-          <img src="1.png" alt="RAHAMA Health Fair Kano 2024" loading="lazy" />
-          <span class="news-category category-event">Event</span>
-          <span class="news-date"><i class="fas fa-calendar-alt"></i> Sept 20, 2024</span>
-        </div>
-        <div class="news-card-content">
-          <h3>Community Health Fair - Kano 2024 🎉</h3>
-          <p>
-            A successful FREE community health fair with screenings, tests, and fun activities! 
-            Over 300 community members accessed essential health services and enjoyed prizes, entertainment, and more.
-          </p>
-          
-          <div class="news-highlights">
-            <ul>
-              <li>Sickle Cell Screening</li>
-              <li>HIV & TB Testing</li>
-              <li>Family Planning & Nutrition</li>
-              <li>23 Local vendors participated</li>
-            </ul>
+        </article>
+        <article class="card" data-category="event">
+          <div class="ph"><span class="badge dark">Event</span><span class="when"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 20/9/24</span><img src="1.png" alt="RAHAMA Health Fair Kano 2024" loading="lazy" /></div>
+          <div class="bd">
+            <h3>Community Health Fair - Kano 2024 🎉</h3>
+            <p>A successful FREE community health fair with screenings, tests, and fun activities! Over 300 community members accessed essential health services and enjoyed prizes, entertainment, and more.</p>
+            <ul class="ticks"><li>Sickle Cell Screening</li><li>HIV &amp; TB Testing</li><li>Family Planning &amp; Nutrition</li><li>23 Local vendors participated</li></ul>
+            <div class="row"><a href="https://rgcweinitiative.blogspot.com/2025/09/together-we-took-charge-of-our-health.html" target="_blank" rel="noopener noreferrer" class="btn btn-line">Read Event Story <i class="fas fa-images" aria-hidden="true"></i></a></div>
           </div>
-          
-          <a href="https://rgcweinitiative.blogspot.com/2025/09/together-we-took-charge-of-our-health.html" target="_blank" class="news-cta" rel="noopener noreferrer">
-            Read Event Story <i class="fas fa-images"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- Campaign: Back to School -->
-      <div class="news-card" data-category="campaign">
-        <div class="news-card-image">
-          <img src="B2S.jpeg" alt="RAHAMA Back to School Campaign" loading="lazy" />
-          <span class="news-category category-campaign">Campaign</span>
-          <span class="news-date"><i class="fas fa-calendar-alt"></i> September 2025</span>
-        </div>
-        <div class="news-card-content">
-          <h3>It's Back-to-School Time, Kano! 📚</h3>
-          <p>
-            School is back, and so is your chance to shine! Join us for our Back-to-School Campaign as we support adolescent girls with everything they need to succeed this school year. 
-            We're breaking barriers so no girl is left behind in education. 💪💖
-          </p>
-          
-          <div class="news-highlights">
-            <ul>
-              <li>School supplies & learning kits</li>
-              <li>Mentorship and life skills sessions</li>
-              <li>Scholarships and empowerment opportunities</li>
-              <li>Community support for girls' education</li>
-            </ul>
+        </article>
+        <article class="card" data-category="campaign">
+          <div class="ph"><span class="badge dark">Campaign</span><span class="when"><i class="fas fa-calendar-alt" aria-hidden="true"></i> September 2025</span><img src="B2S.jpeg" alt="RAHAMA Back to School Campaign" loading="lazy" /></div>
+          <div class="bd">
+            <h3>It's Back-to-School Time, Kano! 📚</h3>
+            <p>School is back, and so is your chance to shine! Join us for our Back-to-School Campaign as we support adolescent girls with everything they need to succeed this school year. We're breaking barriers so no girl is left behind in education. 💪💖</p>
+            <ul class="ticks"><li>School supplies &amp; learning kits</li><li>Mentorship and life skills sessions</li><li>Scholarships and empowerment opportunities</li><li>Community support for girls' education</li></ul>
+            <div class="row"><a href="contact.html" class="btn btn-line">Support This Campaign <i class="fas fa-heart" aria-hidden="true"></i></a></div>
           </div>
-          
-          <a href="contact.html" class="news-cta">
-            Support This Campaign <i class="fas fa-heart"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- Blog: TB Community Forum -->
-      <div class="news-card" data-category="blog">
-        <div class="news-card-image">
-          <img src="TBLF.jpg" alt="TB Community Learning Forum" loading="lazy" />
-          <span class="news-category category-blog">Blog Post</span>
-          <span class="news-date"><i class="fas fa-calendar-alt"></i> July 17, 2025</span>
-        </div>
-        <div class="news-card-content">
-          <h3>Inside the TB Community Learning Forum</h3>
-          <p>
-            Stories, Struggles, and a Shared Hope for Ending Tuberculosis in Nigeria. A powerful convergence of voices bringing together health professionals, civil society, traditional leaders, patients, and government officials.
-          </p>
-          
-          <div class="news-highlights">
-            <ul>
-              <li>Joint commitment to end TB</li>
-              <li>Personal testimonies from survivors</li>
-              <li>Partnership between government & CSOs</li>
-              <li>Policy discussions and action plans</li>
-            </ul>
+        </article>
+        <article class="card" data-category="blog">
+          <div class="ph"><span class="badge dark">Blog Post</span><span class="when"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 17/7/25</span><img src="TBLF.jpg" alt="TB Community Learning Forum" loading="lazy" /></div>
+          <div class="bd">
+            <h3>Inside the TB Community Learning Forum</h3>
+            <p>Stories, Struggles, and a Shared Hope for Ending Tuberculosis in Nigeria. A powerful convergence of voices bringing together health professionals, civil society, traditional leaders, patients, and government officials.</p>
+            <ul class="ticks"><li>Joint commitment to end TB</li><li>Personal testimonies from survivors</li><li>Partnership between government &amp; CSOs</li><li>Policy discussions and action plans</li></ul>
+            <div class="row"><a href="https://rgcweinitiative.blogspot.com/2025/07/inside-tb-community-learning-forum.html" target="_blank" rel="noopener noreferrer" class="btn btn-line">Read Full Story <i class="fas fa-book-open" aria-hidden="true"></i></a></div>
           </div>
-          
-          <a href="https://rgcweinitiative.blogspot.com/2025/07/inside-tb-community-learning-forum.html" target="_blank" class="news-cta" rel="noopener noreferrer">
-            Read Full Story <i class="fas fa-book-open"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- Job: Referral Support Officer -->
-      <div class="news-card" data-category="job">
-        <div class="news-card-image">
-          <img src="referral-support-officer.png" alt="Referral Support Officer Job Vacancy" loading="lazy" />
-          <span class="news-category category-job">Job Opening</span>
-          <span class="news-date"><i class="fas fa-calendar-alt"></i> Deadline: Sept 30</span>
-        </div>
-        <span class="urgent-tag">Apply Now</span>
-        <div class="news-card-content">
-          <h3>We're Hiring: Referral Support Officer!</h3>
-          <p>
-            Are you passionate about helping people, handling calls, and managing feedback? 
-            Join our team as a <strong>Referral Support Officer</strong> and play a key role in connecting people to the support they need.
-          </p>
-          
-          <div class="news-highlights">
-            <ul>
-              <li>Answer and manage incoming calls professionally</li>
-              <li>Record, manage, and refer complaints</li>
-              <li>Support referral pathways for clients</li>
-              <li>Documentation and admin tasks</li>
-            </ul>
+        </article>
+        <article class="card" data-category="documentary">
+          <div class="ph"><span class="badge dark">Documentary</span><a class="play" href="https://youtu.be/tZoaIcgx2Bw?si=wC9WFo-VZiTJBs77" target="_blank" rel="noopener noreferrer" aria-label="Watch: TPT in Kano"><i class="fas fa-play" aria-hidden="true"></i></a><img src="Image 24-02-2026 at 12.00.png" alt="RAHAMA Documentary: TPT in Kano" loading="lazy" /></div>
+          <div class="bd">
+            <h3>TPT in Kano</h3>
+            <p>After a successful implementation of building community demand as well as assess acceptability for a 1HP-based TPT regimen, we are pleased to share with our journey through out the year with you.</p>
+            
+            <div class="row"><a href="https://youtu.be/tZoaIcgx2Bw?si=wC9WFo-VZiTJBs77" target="_blank" rel="noopener noreferrer" class="btn btn-line">Watch Now <i class="fas fa-play-circle" aria-hidden="true"></i></a></div>
           </div>
-          
-          <a href="https://forms.gle/f29ztNU4kD3zcrmm7" target="_blank" class="news-cta" rel="noopener noreferrer">
-            Apply Now <i class="fas fa-arrow-right"></i>
-          </a>
-        </div>
+        </article>
+        <article class="card" data-category="documentary">
+          <div class="ph"><span class="badge dark">Documentary</span><a class="play" href="https://youtu.be/tGTlSy45xuc?si=pNVIJoCKwiXySEXN" target="_blank" rel="noopener noreferrer" aria-label="Watch: What is life really like for mothers and children facing malnutrition in Zango LGA, Katsina State?"><i class="fas fa-play" aria-hidden="true"></i></a><img src="malnutrition.jpeg" alt="RAHAMA Documentary: malnutrition in Zango LGA" loading="lazy" /></div>
+          <div class="bd">
+            <h3>What is life really like for mothers and children facing malnutrition in Zango LGA, Katsina State?</h3>
+            <p>This documentary highlights their realities, resilience, and the progress being made through targeted interventions. Supported by the European Union, Médecins du Monde, and International Medical Corps.</p>
+            
+            <div class="row"><a href="https://youtu.be/tGTlSy45xuc?si=pNVIJoCKwiXySEXN" target="_blank" rel="noopener noreferrer" class="btn btn-line">Watch Now <i class="fas fa-play-circle" aria-hidden="true"></i></a></div>
+          </div>
+        </article>
       </div>
+      <p class="empty" id="newsEmpty">Nothing here yet. Check back soon, or see <a href="#" data-all>all updates</a>.</p>
+      <div style="text-align:center;margin-top:40px"><a href="http://www.rgcweinitiative.blogspot.com" target="_blank" rel="noopener noreferrer" class="btn btn-line"><i class="fas fa-blog" aria-hidden="true"></i> Visit Our Full Blog</a></div>
+    </div></section>
 
-     <div class="news-card" data-category="documentary">
-  <div class="news-card-image">
-    <img src="Image 24-02-2026 at 12.00.png" alt="RAHAMA Documentary" loading="lazy" />
-    <span class="news-category category-documentary">Documentary</span>
-    <div class="video-overlay">
-      <a href="https://youtu.be/tZoaIcgx2Bw?si=wC9WFo-VZiTJBs77" target="_blank" rel="noopener noreferrer">
-        <i class="fas fa-play"></i>
-      </a>
-    </div>
-  </div>
-  <div class="news-card-content">
-    <h3>TPT in Kano</h3>
-    <p>
-      After a successful implementation of building community demand as well as assess acceptability for a 1HP-based TPT regimen, we are pleased to share with our journey through out the year with you.
-    </p>
-    
-    <a href="https://youtu.be/tZoaIcgx2Bw?si=wC9WFo-VZiTJBs77" target="_blank" class="news-cta" rel="noopener noreferrer">
-      Watch Now <i class="fas fa-play-circle"></i>
-    </a>
-  </div>
-</div> 
- <div class="news-card" data-category="documentary">
-  <div class="news-card-image">
-    <img src="malnutrition.jpeg" alt="RAHAMA Documentary" loading="lazy" />
-    <span class="news-category category-documentary">Documentary</span>
-    <div class="video-overlay">
-      <a href="https://youtu.be/tGTlSy45xuc?si=pNVIJoCKwiXySEXN" target="_blank" rel="noopener noreferrer">
-        <i class="fas fa-play"></i>
-      </a>
-    </div>
-    </div>
-<div class="news-card-content">
-    <h3>What is life really like for mothers and children facing malnutrition in Zango LGA, Katsina State?</h3>
-    <p> This documentary highlights their realities, resilience, and the progress being made through targeted interventions.Supported by the European Union, Médecins du Monde, and International Medical Corps.
-    </p>
-    
-    <a href="https://youtu.be/tGTlSy45xuc?si=pNVIJoCKwiXySEXN" target="_blank" class="news-cta" rel="noopener noreferrer">
-      Watch Now <i class="fas fa-play-circle"></i>
-    </a>
-  </div>
-</div>      
-    </div>
-
-    <!-- View More Blogs Button -->
-    <div style="text-align: center; margin-top: 3rem;">
-      <a href="http://www.rgcweinitiative.blogspot.com" target="_blank" class="btn-primary" style="padding: 1.2rem 3rem; font-size: 1.1rem;" rel="noopener noreferrer">
-        <i class="fas fa-blog"></i> Visit Our Full Blog
-      </a>
-    </div>
   </main>
 
-  <!-- Sticky Donate Button -->
-  <a href="donate.html" class="sticky-donate">
-    <i class="fas fa-heart"></i> Donate
-  </a>
+  <a href="https://chat.whatsapp.com/GaFqMfCjJFiItCGnC9hp8u" target="_blank" rel="noopener noreferrer" class="sticky-whatsapp" aria-label="Join our WhatsApp Community"><i class="fab fa-whatsapp"></i></a>
 
-  <!-- Footer -->
-  <footer>
-    <div class="footer-content">
-      <div class="footer-section">
-        <h3>RAHAMA Initiative</h3>
-        <p>Empowering vulnerable women, youths, and children across Nigeria since 2018.</p>
-      </div>
-      
-      <div class="footer-section">
-        <h3>Quick Links</h3>
-        <ul>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="projects.html">Our Projects</a></li>
-          <li><a href="news-events.html">News & Events</a></li>
-          <li><a href="stories.html">Stories from the Field</a></li>
-          <li><a href="contact.html">Contact Us</a></li>
-          <li><a href="donate.html">Donate</a></li>
-        </ul>
-      </div>
-      
-      <div class="footer-section">
-        <h3>Connect With Us</h3>
-        <div class="social-links">
-          <a href="https://www.facebook.com/rgcweinitiative/" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook">
-            <i class="fab fa-facebook-f"></i>
-          </a>
-          <a href="https://www.instagram.com/rgcwei/" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram">
-            <i class="fab fa-instagram"></i>
-          </a>
-          <a href="https://www.linkedin.com/company/106340932/" target="_blank" rel="noopener noreferrer" aria-label="Follow us on LinkedIn">
-            <i class="fab fa-linkedin-in"></i>
-          </a>
-          <a href="https://www.youtube.com/@rahamagcweinitiative4393" target="_blank" rel="noopener noreferrer" aria-label="Subscribe to our YouTube channel">
-            <i class="fab fa-youtube"></i>
-          </a>
-          <a href="https://www.tiktok.com/@rahama.initiative" target="_blank" rel="noopener noreferrer" aria-label="Follow us on TikTok">
-            <i class="fab fa-tiktok"></i>
-          </a>
-        </div>
-        <p class="blog-link"><a href="http://www.rgcweinitiative.blogspot.com" target="_blank" rel="noopener noreferrer">Visit our Blog</a></p>
-      </div>
-      
-     <div class="footer-section">
-  <h3>Newsletter</h3>
-  <p>Stay updated on our latest programs and impact stories.</p>
-
-  <form class="newsletter-form"
-        action="https://rgcweinigeria.us7.list-manage.com/subscribe/post?u=9d83ec3794b4da4738e9008cb&id=8e93ef4b70&f_id=008b49e4f0"
-        method="post"
-        target="_blank">
-
-    <input type="email"
-           name="EMAIL"
-           placeholder="Your email address"
-           required />
-
-    <button type="submit" class="btn-primary">
-      Subscribe
-    </button>
-
-  </form>
-</div>
+  <footer><div class="wrap">
+    <div>
+      <h3>RAHAMA Initiative</h3>
+      <p style="margin:0 0 10px">Empowering vulnerable women, youths, and children across Nigeria since 2018.</p>
+      <p style="margin:0"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Block 5, Lawan Dambazau Road, Kano, Nigeria<br><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:inforahama@rgcweinigeria.org">inforahama@rgcweinigeria.org</a></p>
+      <form class="newsletter-form" action="https://rgcweinigeria.us7.list-manage.com/subscribe/post?u=9d83ec3794b4da4738e9008cb&amp;id=8e93ef4b70&amp;f_id=008b49e4f0" method="post" target="_blank">
+        <label for="nlEmail" class="sr">Your email address</label>
+        <input id="nlEmail" type="email" name="EMAIL" placeholder="Your email address for our newsletter" required />
+        <button type="submit" class="btn btn-gold">Subscribe</button>
+      </form>
     </div>
-    
-    <div class="footer-bottom">
-      <p>&copy; 2025 RAHAMA Girl Child & Women Empowerment Initiative. All rights reserved.</p>
-      <p class="footer-tagline">Breaking barriers. Transforming lives. Building futures.</p>
+    <div><h3>Quick Links</h3><ul>
+      <li><a href="about.html">About Us</a></li><li><a href="projects.html">Our Projects</a></li><li><a href="Donors-and-Partners.html">Donors &amp; Partners</a></li>
+      <li><a href="news-events.html">News &amp; Events</a></li><li><a href="stories.html">Stories from the Field</a></li><li><a href="contact.html">Contact Us</a></li>
+      <li><a href="donate.html">Donate</a></li><li><a href="https://rahamaorg.github.io/appraisal-system/" target="_blank" rel="noopener">Staff Portal</a></li></ul></div>
+    <div><h3>Connect With Us</h3>
+      <div class="social">
+        <a href="https://www.facebook.com/rgcweinitiative/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/rgcwei/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/company/106340932/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/@rahamagcweinitiative4393" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.tiktok.com/@rahama.initiative" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="https://chat.whatsapp.com/GaFqMfCjJFiItCGnC9hp8u" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp community"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <p style="margin:14px 0 0"><a href="http://www.rgcweinitiative.blogspot.com" target="_blank" rel="noopener noreferrer">Visit our Blog</a></p>
     </div>
-  </footer>
+    <div class="bottom"><span>&copy; <span id="copyYear">2026</span> RAHAMA Girl Child &amp; Women Empowerment Initiative. All rights reserved.</span><span>Breaking barriers. Transforming lives. Building futures.</span></div>
+  </div></footer>
 
-  <!-- JavaScript -->
   <script>
-    // Mobile Menu Toggle
-    const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
-    const navLinks = document.querySelector('.nav-links');
-    
-    if (mobileMenuToggle) {
-      mobileMenuToggle.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-        mobileMenuToggle.classList.toggle('active');
-      });
-      
-      const navItems = document.querySelectorAll('.nav-links a');
-      navItems.forEach(item => {
-        item.addEventListener('click', () => {
-          navLinks.classList.remove('active');
-          mobileMenuToggle.classList.remove('active');
-        });
-      });
-    }
-    
-    // News Filtering
-    const filterTags = document.querySelectorAll('.filter-tag');
-    const newsCards = document.querySelectorAll('.news-card');
-    
-    filterTags.forEach(tag => {
-      tag.addEventListener('click', () => {
-        // Remove active class from all tags
-        filterTags.forEach(t => t.classList.remove('active'));
-        // Add active class to clicked tag
-        tag.classList.add('active');
-        
-        const filterValue = tag.dataset.filter;
-        
-        newsCards.forEach(card => {
-          if (filterValue === 'all') {
-            card.style.display = 'flex';
-            setTimeout(() => {
-              card.style.opacity = '1';
-              card.style.transform = 'scale(1)';
-            }, 10);
-          } else {
-            const categories = card.dataset.category.split(' ');
-            if (categories.includes(filterValue)) {
-              card.style.display = 'flex';
-              setTimeout(() => {
-                card.style.opacity = '1';
-                card.style.transform = 'scale(1)';
-              }, 10);
-            } else {
-              card.style.opacity = '0';
-              card.style.transform = 'scale(0.95)';
-              setTimeout(() => {
-                card.style.display = 'none';
-              }, 300);
-            }
-          }
-        });
-      });
-    });
-    
-    // Smooth fade-in animation for cards
-    newsCards.forEach(card => {
-      card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-    });
+    document.getElementById('copyYear').textContent = new Date().getFullYear();
+    (function () {
+      var btn = document.querySelector('.menu-btn'), nav = document.getElementById('mainNav');
+      btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); });
+      nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }); });
+    })();
+    (function () {
+      var chips = document.querySelectorAll('.chip'), cards = document.querySelectorAll('#newsGrid .card'), empty = document.getElementById('newsEmpty');
+      chips.forEach(function (c) { var f = c.dataset.filter, n = f === 'all' ? cards.length : document.querySelectorAll('#newsGrid .card[data-category~="' + f + '"]').length;
+        var s = document.createElement('span'); s.className = 'n'; s.textContent = '(' + n + ')'; c.appendChild(s); if (!n) c.hidden = true; });
+      function show(f) { var shown = 0;
+        chips.forEach(function (c) { var on = c.dataset.filter === f; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); });
+        cards.forEach(function (card) { var ok = f === 'all' || card.dataset.category.split(' ').indexOf(f) >= 0; card.hidden = !ok; if (ok) shown++; });
+        empty.style.display = shown ? 'none' : 'block'; }
+      chips.forEach(function (c) { c.addEventListener('click', function () { show(c.dataset.filter); }); });
+      document.querySelector('[data-all]').addEventListener('click', function (e) { e.preventDefault(); show('all'); });
+    })();
   </script>
 </body>
 </html>
