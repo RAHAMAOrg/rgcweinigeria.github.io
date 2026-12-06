@@ -2,909 +2,167 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About Us - RAHAMA Girl Child & Women Empowerment Initiative</title>
-  <link rel="stylesheet" href="style.css" />
-   <link rel="stylesheet" href="mobile-patch.css">
-  
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-  
-  <!-- SEO Meta Tags -->
   <meta name="description" content="Learn about RAHAMA's journey from a personal story to a movement empowering vulnerable women, girls, and children across Nigeria since 2018." />
   <meta name="keywords" content="RAHAMA story, women empowerment Nigeria, founder story, girl child education, NGO mission" />
-  
-  <!-- Canonical URL -->
   <link rel="canonical" href="https://rgcweinigeria.org/about.html" />
-  
-  <!-- Open Graph Meta Tags -->
-  <meta property="og:title" content="About RAHAMA - Our Story of Compassion and Empowerment" />
-  <meta property="og:description" content="Founded on compassion, driven by purpose. Discover why RAHAMA exists and how we're transforming lives across Nigeria." />
-  <meta property="og:image" content="https://rgcweinigeria.org/RAHAMA Empowerment Logo Design (3).png" />
-  
-  <!-- Favicon -->
+  <meta property="og:title" content="About Us - RAHAMA Girl Child & Women Empowerment Initiative" />
+  <meta property="og:description" content="Learn about RAHAMA's journey from a personal story to a movement empowering vulnerable women, girls, and children across Nigeria since 2018." />
+  <meta property="og:image" content="https://rgcweinigeria.org/RAHAMA%20Empowerment%20Logo%20Design%20(3).png" />
+  <meta property="og:url" content="https://rgcweinigeria.org/about.html" />
   <link rel="icon" type="image/png" href="RAHAMA Empowerment Logo Design (3).png" />
-  
-  <!-- Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  
-  <style>
-    /* About Page Specific Styles */
-    
-    /* Founder's Story Section */
-    .founders-story {
-      padding: 5rem 5%;
-      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-    }
-    
-    .founders-story-header {
-      text-align: center;
-      max-width: 900px;
-      margin: 0 auto 3rem;
-    }
-    
-    .founders-story-header h2 {
-      font-size: 2.5rem;
-      color: var(--primary-dark);
-      margin-bottom: 1.5rem;
-    }
-    
-    .story-tagline {
-      font-size: 1.3rem;
-      line-height: 1.8;
-      color: var(--text-secondary);
-      font-style: italic;
-    }
-    
-    .story-layout {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 3rem;
-      max-width: 1400px;
-      margin: 0 auto;
-      align-items: start;
-    }
-    
-    .story-text {
-      background: white;
-      padding: 3rem;
-      border-radius: 20px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-    }
-    
-    .story-paragraph p {
-      font-size: 1.1rem;
-      line-height: 2;
-      color: var(--text-primary);
-      margin-bottom: 1.5rem;
-    }
-    
-    .story-opening {
-      font-size: 1.4rem !important;
-      font-weight: 600;
-      color: var(--primary-dark);
-      margin-bottom: 2rem !important;
-    }
-    
-    .emphasis-text {
-      font-weight: 600;
-      color: var(--primary-color);
-      font-style: italic;
-    }
-    
-    .story-reflection {
-      background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-      padding: 2.5rem;
-      border-radius: 15px;
-      margin: 2.5rem 0;
-      color: white;
-    }
-    
-    .story-reflection blockquote {
-      border-left: 4px solid var(--accent-gold);
-      padding-left: 1.5rem;
-      margin: 0 0 1.5rem 0;
-    }
-    
-    .story-reflection blockquote p {
-      font-size: 1.3rem;
-      line-height: 1.8;
-      font-style: italic;
-      color: white;
-      margin: 0;
-    }
-    
-    .reflection-text {
-      font-size: 1.1rem;
-      text-align: right;
-      margin: 0;
-      color: var(--accent-gold);
-    }
-    
-    .story-mission {
-      margin-top: 2.5rem;
-      padding-top: 2.5rem;
-      border-top: 3px solid var(--bg-light);
-    }
-    
-    .story-mission p {
-      font-size: 1.1rem;
-      line-height: 2;
-    }
-    
-    .story-closing {
-      background: var(--bg-light);
-      padding: 2rem;
-      border-left: 5px solid var(--success-green);
-      border-radius: 10px;
-      margin: 2rem 0;
-      font-size: 1.15rem !important;
-      line-height: 1.9 !important;
-    }
-    
-    .final-statement {
-      font-size: 1.2rem !important;
-      font-weight: 600;
-      color: var(--primary-dark);
-      text-align: center;
-      margin-top: 2rem !important;
-    }
-    
-    /* Story Image */
-    .story-image {
-      position: sticky;
-      top: 100px;
-    }
-    
-    .story-image img {
-      width: 100%;
-      border-radius: 20px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
-      margin-bottom: 1.5rem;
-    }
-    
-    .image-caption {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      font-style: italic;
-      text-align: center;
-      line-height: 1.6;
-    }
-    
-    /* About Intro Section */
-    .about-intro {
-      padding: 4rem 5%;
-      background: var(--bg-white);
-      text-align: center;
-    }
-    
-    .about-intro h2 {
-      font-size: 2.5rem;
-      color: var(--primary-dark);
-      margin-bottom: 1.5rem;
-    }
-    
-    .about-intro p {
-      max-width: 900px;
-      margin: 0 auto;
-      font-size: 1.2rem;
-      line-height: 1.9;
-      color: var(--text-secondary);
-    }
-    
-    /* Vision & Mission Boxes */
-    .about-core {
-      padding: 4rem 5%;
-      background: var(--bg-light);
-    }
-    
-    .about-vision-mission {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-      gap: 3rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    
-    .about-box {
-      background: white;
-      padding: 3rem;
-      border-radius: 20px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
-      text-align: center;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .about-box::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, var(--primary-color), var(--primary-dark));
-    }
-    
-    .about-box:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 15px 45px rgba(0,0,0,0.15);
-    }
-    
-    .box-icon {
-      width: 80px;
-      height: 80px;
-      background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 2rem;
-    }
-    
-    .box-icon i {
-      color: white;
-    }
-    
-    .about-box h3 {
-      font-size: 1.8rem;
-      color: var(--primary-dark);
-      margin-bottom: 1.5rem;
-    }
-    
-    .about-box p {
-      font-size: 1.1rem;
-      line-height: 1.8;
-      color: var(--text-secondary);
-    }
-    
-    /* Core Values */
-    .about-values {
-      padding: 5rem 5%;
-      background: var(--bg-white);
-    }
-    
-    .about-values h3 {
-      text-align: center;
-      font-size: 2.5rem;
-      color: var(--primary-dark);
-      margin-bottom: 3rem;
-    }
-    
-    .values-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 2.5rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    
-    .value-card {
-      background: white;
-      padding: 2.5rem 2rem;
-      border-radius: 15px;
-      text-align: center;
-      box-shadow: 0 6px 25px rgba(0,0,0,0.08);
-      transition: all 0.3s ease;
-    }
-    
-    .value-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 12px 35px rgba(0,0,0,0.12);
-    }
-    
-    .value-icon {
-      width: 70px;
-      height: 70px;
-      background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1.5rem;
-    }
-    
-    .value-icon i {
-      font-size: 1.8rem;
-      color: white;
-    }
-    
-    .value-card h4 {
-      font-size: 1.4rem;
-      color: var(--primary-dark);
-      margin-bottom: 1rem;
-    }
-    
-    .value-card p {
-      font-size: 1rem;
-      color: var(--text-secondary);
-      line-height: 1.7;
-    }
-    
-    /* How We Work */
-    .about-approach {
-      padding: 4rem 5%;
-      background: var(--bg-light);
-      text-align: center;
-    }
-    
-    .about-approach h3 {
-      font-size: 2.5rem;
-      color: var(--primary-dark);
-      margin-bottom: 1.5rem;
-    }
-    
-    .about-approach > p {
-      max-width: 800px;
-      margin: 0 auto 3rem;
-      font-size: 1.2rem;
-      line-height: 1.9;
-      color: var(--text-secondary);
-    }
-    
-    .approach-highlights {
-      display: flex;
-      justify-content: center;
-      gap: 3rem;
-      flex-wrap: wrap;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-    
-    .approach-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1rem;
-      padding: 2rem;
-      background: white;
-      border-radius: 15px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-      min-width: 200px;
-      transition: all 0.3s ease;
-    }
-    
-    .approach-item:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
-    }
-    
-    .approach-item i {
-      font-size: 2.5rem;
-      color: var(--primary-color);
-    }
-    
-    .approach-item span {
-      font-weight: 600;
-      font-size: 1.1rem;
-      color: var(--text-primary);
-    }
-    
-    /* Impact Stats */
-    .about-impact {
-      padding: 5rem 5%;
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
-      color: white;
-    }
-    
-    .about-impact h3 {
-      text-align: center;
-      font-size: 2.5rem;
-      margin-bottom: 3rem;
-      color: white;
-    }
-    
-    .impact-stats-about {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 3rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    
-    .stat-item {
-      text-align: center;
-      padding: 2rem;
-      background: rgba(255,255,255,0.1);
-      border-radius: 15px;
-      backdrop-filter: blur(10px);
-      transition: all 0.3s ease;
-    }
-    
-    .stat-item:hover {
-      background: rgba(255,255,255,0.2);
-      transform: translateY(-5px);
-    }
-    
-    .stat-item i {
-      font-size: 3rem;
-      margin-bottom: 1rem;
-      color: var(--accent-gold);
-    }
-    
-    .stat-item h4 {
-      font-size: 3rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-    
-    .stat-item p {
-      font-size: 1.1rem;
-      opacity: 0.95;
-    }
-    
-    /* Partnership Intro */
-    .partnership-intro {
-      padding: 4rem 5%;
-      background: var(--bg-white);
-      text-align: center;
-    }
-    
-    .partnership-intro h3 {
-      font-size: 2.3rem;
-      color: var(--primary-dark);
-      margin-bottom: 1.5rem;
-    }
-    
-    .partnership-intro p {
-      max-width: 800px;
-      margin: 0 auto 2rem;
-      font-size: 1.2rem;
-      line-height: 1.9;
-      color: var(--text-secondary);
-    }
-    
-    /* Call to Action */
-    .about-cta {
-      padding: 5rem 5%;
-      background: var(--bg-light);
-      text-align: center;
-    }
-    
-    .about-cta h3 {
-      font-size: 2.5rem;
-      color: var(--primary-dark);
-      margin-bottom: 1rem;
-    }
-    
-    .about-cta > p {
-      font-size: 1.3rem;
-      color: var(--text-secondary);
-      margin-bottom: 2.5rem;
-    }
-    
-    .cta-buttons {
-      display: flex;
-      gap: 2rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    
-    .cta-buttons .btn-primary,
-    .cta-buttons .btn-secondary {
-      padding: 1.2rem 3rem;
-      font-size: 1.2rem;
-    }
-    
-    /* Responsive Design */
-    @media (max-width: 968px) {
-      .story-layout {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-      
-      .story-image {
-        position: relative;
-        top: 0;
-        order: -1;
-      }
-      
-      .story-text {
-        padding: 2rem;
-      }
-      
-      .founders-story-header h2 {
-        font-size: 2rem;
-      }
-      
-      .story-tagline {
-        font-size: 1.1rem;
-      }
-    }
-    
-    @media (max-width: 768px) {
-      .about-vision-mission,
-      .values-grid,
-      .approach-highlights {
-        grid-template-columns: 1fr;
-      }
-      
-      .impact-stats-about {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 2rem;
-      }
-      
-      .approach-highlights {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      
-      .cta-buttons {
-        flex-direction: column;
-        align-items: center;
-      }
-      
-      .cta-buttons a {
-        width: 100%;
-        max-width: 300px;
-      }
-  /* Fix: Mission & Vision Visibility */
-.about-box {
-  background: white !important;
-  color: inherit !important;
-}
-
-.about-box h3 {
-  color: var(--primary-dark) !important;
-}
-
-.about-box p {
-  color: var(--text-secondary) !important;
-}
-}
-  </style>
+  <link rel="stylesheet" href="rahama-green-gold.css" />
 </head>
-
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Navigation Bar -->
-  <header>
-    <nav class="navbar">
-      <div class="logo">
-        <a href="index.html">
-          <img src="RAHAMA Empowerment Logo Design (3).png" alt="RAHAMA Girl Child & Women Empowerment Initiative Logo" />
-        </a>
-      </div>
-      
-      <button class="mobile-menu-toggle" aria-label="Toggle navigation menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      
-      <ul class="nav-links">
+  <div class="topbar"><div class="wrap">
+    <a href="news-events.html">News &amp; Events</a><a href="contact.html">Contact Us</a>
+    <a href="https://rahamaorg.github.io/appraisal-system/" target="_blank" rel="noopener" class="staff">Staff Portal</a>
+  </div></div>
+
+  <header class="site"><div class="wrap">
+    <a href="index.html" class="logo"><img src="RAHAMA Empowerment Logo Design (3).png" alt="RAHAMA Girl Child &amp; Women Empowerment Initiative logo" /></a>
+    <nav class="main" id="mainNav" aria-label="Main">
+      <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="projects.html">Projects</a></li>
-        <li><a href="Donors-and-Partners.html">Donors & Partners</a></li>
-        <li><a href="about.html" class="active">About Us</a></li>
-        <li><a href="news-events.html">News & Events</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-        <li><a href="donate.html" class="donate-menu">Donate</a></li>
+        <li><a href="Donors-and-Partners.html">Donors &amp; Partners</a></li>
+        <li><a href="about.html" class="active" aria-current="page">About Us</a></li>
+        <li><a href="stories.html">Stories</a></li>
+        <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-  </header>
+    <a href="donate.html" class="btn btn-gold header-donate">Donate</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><i class="fas fa-bars"></i></button>
+  </div></header>
 
-  <!-- Hero Section -->
-  <section class="hero small-hero">
-    <img src="WhatsApp Image 2024-10-11 at 15.25.44_a52a9319.jpg" alt="RAHAMA team empowering women and girls across Nigeria" class="hero-img" loading="eager">
-    <div class="hero-text">
-      <h1>About RAHAMA</h1>
-      <p>Born from Compassion. Driven by Purpose.</p>
-    </div>
-  </section>
-
-  <!-- MAIN CONTENT -->
-  <main class="page-container about-page">
-
-    <!-- Founder's Story Section -->
-    <section class="founders-story">
-      <div class="founders-story-header">
-        <h2>Why RAHAMA Exists</h2>
-        <p class="story-tagline">RAHAMA Girl Child and Women Empowerment Initiative was not born from theory or policy documents. It was born from people, from women. From one woman in particular.</p>
-      </div>
-
-      <div class="story-content story-layout">
-        <!-- Story Text -->
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="ph-text"><p class="kicker">About Us</p><h1>About RAHAMA</h1><p>Born from Compassion. Driven by Purpose.</p></div>
+      <div class="ph-photo"><img src="photos/community-hands-raised.jpg" alt="Women raising their hands at a RAHAMA community gathering" /></div>
+    </section>
+    <section class="pad"><div class="wrap">
+      <div class="sec-head"><div><p class="kicker">Our Story</p><h2>Why RAHAMA Exists</h2></div></div>
+      <p class="lead" style="font-style:italic;margin-bottom:36px">RAHAMA Girl Child and Women Empowerment Initiative was not born from theory or policy documents. It was born from people, from women. From one woman in particular.</p>
+      <div class="story-grid">
         <div class="story-text">
-          <div class="story-paragraph">
-            <p class="story-opening">There was a woman who used to plait our hair.</p>
-            
-            <p>She worked for hours each day, fingers moving tirelessly, using that small income to care for her children. Her husband did not work, so the responsibility of survival rested entirely on her shoulders. She carried it quietly, feeding her family, meeting daily needs, showing up no matter how tired she was.</p>
-            
-            <p class="emphasis-text">She was resilient, but resilience came at a cost.</p>
-            
-            <p>She loved English. Whenever she heard us speak it, her face lit up. She would repeat words carefully, laughing softly, always saying how she wished she could speak English confidently too. To her, English represented more than language, it represented voice, confidence, and being taken seriously in the world.</p>
-            
-            <p>But alongside her strength and dreams was fear.</p>
-            
-            <p>She spoke often about childbirth and her belief that she could not stop giving birth. Not because she wanted more children, but because she was afraid. Afraid that stopping might mean denying the world a child who could become someone important, a governor, a leader, someone who might one day help her escape hardship.</p>
-            
-            <p class="emphasis-text">That fear did not come from ignorance alone. It came from lack of access, access to information, healthcare, choice, and reassurance that her life and body mattered too.</p>
+          <p class="opening">There was a woman who used to plait our hair.</p>
+          <p>She worked for hours each day, fingers moving tirelessly, using that small income to care for her children. Her husband did not work, so the responsibility of survival rested entirely on her shoulders. She carried it quietly, feeding her family, meeting daily needs, showing up no matter how tired she was.</p>
+          <p class="emph">She was resilient, but resilience came at a cost.</p>
+          <p>She loved English. Whenever she heard us speak it, her face lit up. She would repeat words carefully, laughing softly, always saying how she wished she could speak English confidently too. To her, English represented more than language, it represented voice, confidence, and being taken seriously in the world.</p>
+          <p>But alongside her strength and dreams was fear.</p>
+          <p>She spoke often about childbirth and her belief that she could not stop giving birth. Not because she wanted more children, but because she was afraid. Afraid that stopping might mean denying the world a child who could become someone important, a governor, a leader, someone who might one day help her escape hardship.</p>
+          <p class="emph">That fear did not come from ignorance alone. It came from lack of access, access to information, healthcare, choice, and reassurance that her life and body mattered too.</p>
+          <div class="reflect">
+            <blockquote>"Why must women suffer endlessly just to be considered strong? Why must girls' dreams disappear so early?"</blockquote>
+            <p>That question became the foundation of RAHAMA!</p>
           </div>
-
-          <div class="story-reflection">
-            <blockquote>
-              <p>"Why must women suffer endlessly just to be considered strong? Why must girls' dreams disappear so early?"</p>
-            </blockquote>
-            <p class="reflection-text"><strong>That question became the foundation of RAHAMA!</strong></p>
-          </div>
-
-          <div class="story-mission">
-            <p><strong>RAHAMA meaning mercy and compassion</strong> exists to ensure that girls and women are not forced to choose between fear and survival. We work to empower girls and women with the voice to define their own futures, the knowledge to make informed choices, and the support to reach their full potential.</p>
-            
-            <p>Through access to education, healthcare, sexual and reproductive health information, livelihoods, and community engagement, RAHAMA addresses the barriers that quietly limit women's lives. We believe empowerment is not just about resilience, it is about choice, dignity, and opportunity.</p>
-            
-            <p class="story-closing"><strong>RAHAMA was founded so that girls can grow up knowing they can be whatever they choose. So that women do not have to carry the weight of the world alone. So that dreams spoken softly while plaiting hair can become lived realities!!!</strong></p>
-            
-            <p class="final-statement">This is why RAHAMA exists. And this is the future we are building together.</p>
-          </div>
+          <p><strong>RAHAMA meaning mercy and compassion</strong> exists to ensure that girls and women are not forced to choose between fear and survival. We work to empower girls and women with the voice to define their own futures, the knowledge to make informed choices, and the support to reach their full potential.</p>
+          <p>Through access to education, healthcare, sexual and reproductive health information, livelihoods, and community engagement, RAHAMA addresses the barriers that quietly limit women's lives. We believe empowerment is not just about resilience, it is about choice, dignity, and opportunity.</p>
+          <p class="closing">RAHAMA was founded so that girls can grow up knowing they can be whatever they choose. So that women do not have to carry the weight of the world alone. So that dreams spoken softly while plaiting hair can become lived realities!!!</p>
+          <p class="final">This is why RAHAMA exists. And this is the future we are building together.</p>
         </div>
-
-        <!-- Story Image -->
-        <div class="story-image">
-          <img src="woman-plaiting-hair.jpeg" alt="A resilient woman whose story inspired the founding of RAHAMA" loading="lazy">
-          <p class="image-caption">
-            The inspiration behind RAHAMA: A woman's strength, dreams, and the barriers she faced.
-          </p>
-        </div>
+        <aside class="story-side">
+          <img src="woman-plaiting-hair.jpeg" alt="A resilient woman whose story inspired the founding of RAHAMA" loading="lazy" />
+          <p>The inspiration behind RAHAMA: A woman's strength, dreams, and the barriers she faced.</p>
+        </aside>
       </div>
-    </section>
-
-    <!-- About RAHAMA Section -->
-    <section class="page-intro about-intro">
-      <h2>About RAHAMA</h2>
-      <p>
-        Founded on 4<sup>th</sup> June 2018, RAHAMA Girl Child & Women Empowerment Initiative is a nonprofit organization dedicated to empowering vulnerable women, youth, and children in Nigeria. We address systemic barriers that limit access to education, health, and economic opportunities through community-led programs, advocacy, and strategic partnerships.
-      </p>
-    </section>
-
-    <!-- Vision & Mission -->
-    <section class="about-core">
-      <div class="about-vision-mission">
-        <div class="about-box vision-box">
-          <div class="box-icon">
-            <i class="fas fa-eye fa-2x"></i>
-          </div>
-          <h3>Our Vision</h3>
-          <p>A Nigerian society with equal access to quality education, health, and fundamental human rights.</p>
-        </div>
-        <div class="about-box mission-box">
-          <div class="box-icon">
-            <i class="fas fa-bullseye fa-2x"></i>
-          </div>
-          <h3>Our Mission</h3>
-          <p>
-            To advocate, promote and implement quality education, capacity building, health interventions,
-            and economic empowerment programs for women, youth, and deprived children through research,
-            advocacy, and innovation.
-          </p>
-        </div>
+    </div></section>
+    <section class="pad alt"><div class="wrap">
+      <div class="sec-head"><div><p class="kicker">Who we are</p><h2>About RAHAMA</h2></div></div>
+      <p class="lead" style="margin-bottom:32px">Founded on 4<sup>th</sup> June 2018, RAHAMA Girl Child &amp; Women Empowerment Initiative is a nonprofit organization dedicated to empowering vulnerable women, youth, and children in Nigeria. We address systemic barriers that limit access to education, health, and economic opportunities through community-led programs, advocacy, and strategic partnerships.</p>
+      <div class="g2">
+        <div class="box dark"><span class="ic" style="background:var(--green-3);color:var(--gold)"><i class="fas fa-eye" aria-hidden="true"></i></span><h3>Our Vision</h3><p>A Nigerian society with equal access to quality education, health, and fundamental human rights.</p></div>
+        <div class="box dark"><span class="ic" style="background:var(--green-3);color:var(--gold)"><i class="fas fa-bullseye" aria-hidden="true"></i></span><h3>Our Mission</h3><p>To advocate, promote and implement quality education, capacity building, health interventions, and economic empowerment programs for women, youth, and deprived children through research, advocacy, and innovation.</p></div>
       </div>
-    </section>
-
-    <!-- Core Values -->
-    <section class="about-values">
-      <div class="values-grid">
-  <div class="value-card">
-    <div class="value-icon">
-      <i class="fas fa-hands-heart"></i>
-    </div>
-    <h4>Humanity</h4>
-    <p>We center human dignity and compassion in all our work.</p>
-  </div>
-  
-  <div class="value-card">
-    <div class="value-icon">
-      <i class="fas fa-lightbulb"></i>
-    </div>
-    <h4>Innovation</h4>
-    <p>We adopt creative solutions to complex challenges.</p>
-  </div>
-  
-  <div class="value-card">
-    <div class="value-icon">
-      <i class="fas fa-balance-scale"></i>
-    </div>
-    <h4>Impartiality</h4>
-    <p>We serve all communities with fairness and without bias.</p>
-  </div>
-  
-  <div class="value-card">
-    <div class="value-icon">
-      <i class="fas fa-shield-alt"></i>
-    </div>
-    <h4>Neutral Independence</h4>
-    <p>We maintain autonomy and objectivity in our mission.</p>
-  </div>
-  
-  <div class="value-card">
-    <div class="value-icon">
-      <i class="fas fa-handshake"></i>
-    </div>
-    <h4>Integrity</h4>
-    <p>We uphold honesty, transparency, and ethical standards.</p>
-  </div>
-  
-  <div class="value-card">
-    <div class="value-icon">
-      <i class="fas fa-user-check"></i>
-    </div>
-    <h4>Agency of Body</h4>
-    <p>We respect bodily autonomy and reproductive rights.</p>
-  </div>
-</div>
-    </section>
-
-    <!-- How We Work -->
-    <section class="about-approach">
-      <h3>How We Work</h3>
-      <p>
-        Our approach combines community consultation, evidence-based planning,
-        and collaborative partnerships with government agencies, civil society,
-        and local stakeholders. We believe in working with communities, not just for them.
-      </p>
-      <div class="approach-highlights">
-        <div class="approach-item">
-          <i class="fas fa-users-cog"></i>
-          <span>Community-Led Solutions</span>
-        </div>
-        <div class="approach-item">
-          <i class="fas fa-chart-line"></i>
-          <span>Evidence-Based Programs</span>
-        </div>
-        <div class="approach-item">
-          <i class="fas fa-handshake"></i>
-          <span>Strategic Partnerships</span>
-        </div>
+    </div></section>
+    <section class="pad"><div class="wrap">
+      <div class="sec-head"><div><p class="kicker">What guides us</p><h2>Our Core Values</h2></div></div>
+      <div class="g3">
+        <div class="vcard gold-top"><span class="ic"><i class="fas fa-hand-holding-heart" aria-hidden="true"></i></span><h3>Humanity</h3><p>We center human dignity and compassion in all our work.</p></div>
+        <div class="vcard gold-top"><span class="ic"><i class="fas fa-lightbulb" aria-hidden="true"></i></span><h3>Innovation</h3><p>We adopt creative solutions to complex challenges.</p></div>
+        <div class="vcard gold-top"><span class="ic"><i class="fas fa-balance-scale" aria-hidden="true"></i></span><h3>Impartiality</h3><p>We serve all communities with fairness and without bias.</p></div>
+        <div class="vcard gold-top"><span class="ic"><i class="fas fa-shield-alt" aria-hidden="true"></i></span><h3>Neutral Independence</h3><p>We maintain autonomy and objectivity in our mission.</p></div>
+        <div class="vcard gold-top"><span class="ic"><i class="fas fa-handshake" aria-hidden="true"></i></span><h3>Integrity</h3><p>We uphold honesty, transparency, and ethical standards.</p></div>
+        <div class="vcard gold-top"><span class="ic"><i class="fas fa-user-check" aria-hidden="true"></i></span><h3>Agency of Body</h3><p>We respect bodily autonomy and reproductive rights.</p></div>
       </div>
-    </section>
-
-    <!-- Impact at a Glance -->
-    <section class="about-impact">
-      <h3>Our Impact Since 2018</h3>
-      <div class="impact-stats-about">
-        <div class="stat-item">
-          <i class="fas fa-graduation-cap"></i>
-          <h4>1,000+</h4>
-          <p>People Trained</p>
-        </div>
-        <div class="stat-item">
-          <i class="fas fa-briefcase"></i>
-          <h4>534</h4>
-          <p>Women Earning Income</p>
-        </div>
-        <div class="stat-item">
-          <i class="fas fa-people-arrows"></i>
-          <h4>6.2M+</h4>
-          <p>People Reached</p>
-        </div>
-        <div class="stat-item">
-          <i class="fas fa-map-marked-alt"></i>
-          <h4>14+</h4>
-          <p>States Covered</p>
-        </div>
+    </div></section>
+    <section class="pad alt"><div class="wrap">
+      <div class="sec-head"><div><p class="kicker">Our approach</p><h2>How We Work</h2></div></div>
+      <p class="lead" style="margin-bottom:28px">Our approach combines community consultation, evidence-based planning, and collaborative partnerships with government agencies, civil society, and local stakeholders. We believe in working with communities, not just for them.</p>
+      <div class="g3">
+        <div class="vcard"><span class="ic"><i class="fas fa-users-cog" aria-hidden="true"></i></span><h3>Community-Led Solutions</h3></div>
+        <div class="vcard"><span class="ic"><i class="fas fa-chart-line" aria-hidden="true"></i></span><h3>Evidence-Based Programs</h3></div>
+        <div class="vcard"><span class="ic"><i class="fas fa-handshake" aria-hidden="true"></i></span><h3>Strategic Partnerships</h3></div>
       </div>
-    </section>
-
-    <!-- Partnership Philosophy -->
-    <section class="partnership-intro">
-      <h3>Working Together for Change</h3>
-      <p>
-        RAHAMA is proud to work with a diverse range of organizations and individuals who share our commitment to empowering girls, women, and communities. Our impact is strengthened and amplified through the generous support of our donors and the collaborative spirit of our partners.
-      </p>
-      <a href="Donors-and-Partners.html" class="btn-secondary">Meet Our Partners</a>
-    </section>
-
-    <!-- Call to Action -->
-    <section class="about-cta">
-      <h3>Ready to Make a Difference?</h3>
+    </div></section>
+    <section class="stats four" aria-label="Our Impact Since 2018"><div class="wrap"><h2 class="sr">Our Impact Since 2018</h2><div class="stat"><b data-count>1,000+</b><span>People Trained</span></div><div class="stat"><b data-count>534</b><span>Women Earning Income</span></div><div class="stat"><b data-count>6.2M+</b><span>People Reached</span></div><div class="stat"><b data-count>14+</b><span>States Covered</span></div></div></section>
+    <section class="pad"><div class="wrap">
+      <div class="sec-head"><div><p class="kicker">Partnership</p><h2>Working Together for Change</h2></div></div>
+      <p class="lead" style="margin-bottom:22px">RAHAMA is proud to work with a diverse range of organizations and individuals who share our commitment to empowering girls, women, and communities. Our impact is strengthened and amplified through the generous support of our donors and the collaborative spirit of our partners.</p>
+      <a href="Donors-and-Partners.html" class="btn btn-line">Meet Our Partners</a>
+    </div></section>
+    <section class="band"><div class="wrap">
+      <h2>Ready to Make a Difference?</h2>
       <p>Join us in building a future where every girl and woman can reach her full potential.</p>
-      <div class="cta-buttons">
-        <a href="donate.html" class="btn-primary">Make a Donation</a>
-        <a href="contact.html" class="btn-secondary">Get Involved</a>
-      </div>
-    </section>
+      <div class="ctas"><a href="donate.html" class="btn btn-gold">Make a Donation</a><a href="contact.html" class="btn btn-line-light">Get Involved</a></div>
+    </div></section>
 
   </main>
 
-  <!-- Sticky Donate Button -->
-  <a href="donate.html" class="sticky-donate">
-    <i class="fas fa-heart"></i> Donate
-  </a>
+  <a href="https://chat.whatsapp.com/GaFqMfCjJFiItCGnC9hp8u" target="_blank" rel="noopener noreferrer" class="sticky-whatsapp" aria-label="Join our WhatsApp Community"><i class="fab fa-whatsapp"></i></a>
 
-  <!-- Footer -->
-  <footer>
-    <div class="footer-content">
-      <div class="footer-section">
-        <h3>RAHAMA Initiative</h3>
-        <p>Empowering vulnerable women, youths, and children across Nigeria since 2018.</p>
-      </div>
-      
-      <div class="footer-section">
-        <h3>Quick Links</h3>
-        <ul>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="projects.html">Our Projects</a></li>
-          <li><a href="news-events.html">News & Events</a></li>
-          <li><a href="contact.html">Contact Us</a></li>
-          <li><a href="donate.html">Donate</a></li>
-        </ul>
-      </div>
-      
-      <div class="footer-section">
-        <h3>Connect With Us</h3>
-        <div class="social-links">
-          <a href="https://www.facebook.com/rgcweinitiative/" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook">
-            <i class="fab fa-facebook-f"></i>
-          </a>
-          <a href="https://www.instagram.com/rgcwei/" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram">
-            <i class="fab fa-instagram"></i>
-          </a>
-          <a href="https://www.linkedin.com/company/106340932/" target="_blank" rel="noopener noreferrer" aria-label="Follow us on LinkedIn">
-            <i class="fab fa-linkedin-in"></i>
-          </a>
-          <a href="https://www.youtube.com/@rahamagcweinitiative4393" target="_blank" rel="noopener noreferrer" aria-label="Subscribe to our YouTube channel">
-            <i class="fab fa-youtube"></i>
-          </a>
-          <a href="https://www.tiktok.com/@rahama.initiative" target="_blank" rel="noopener noreferrer" aria-label="Follow us on TikTok">
-            <i class="fab fa-tiktok"></i>
-          </a>
-        </div>
-        <p class="blog-link"><a href="http://www.rgcweinitiative.blogspot.com" target="_blank" rel="noopener noreferrer">Visit our Blog</a></p>
-      </div>
-      
-     <div class="footer-section">
-  <h3>Newsletter</h3>
-  <p>Stay updated on our latest programs and impact stories.</p>
-
-  <form class="newsletter-form"
-        action="https://rgcweinigeria.us7.list-manage.com/subscribe/post?u=9d83ec3794b4da4738e9008cb&id=8e93ef4b70&f_id=008b49e4f0"
-        method="post"
-        target="_blank">
-
-    <input type="email"
-           name="EMAIL"
-           placeholder="Your email address"
-           required />
-
-    <button type="submit" class="btn-primary">
-      Subscribe
-    </button>
-
-  </form>
-</div>
+  <footer><div class="wrap">
+    <div>
+      <h3>RAHAMA Initiative</h3>
+      <p style="margin:0 0 10px">Empowering vulnerable women, youths, and children across Nigeria since 2018.</p>
+      <p style="margin:0"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Block 5, Lawan Dambazau Road, Kano, Nigeria<br><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:inforahama@rgcweinigeria.org">inforahama@rgcweinigeria.org</a></p>
+      <form class="newsletter-form" action="https://rgcweinigeria.us7.list-manage.com/subscribe/post?u=9d83ec3794b4da4738e9008cb&amp;id=8e93ef4b70&amp;f_id=008b49e4f0" method="post" target="_blank">
+        <label for="nlEmail" class="sr">Your email address</label>
+        <input id="nlEmail" type="email" name="EMAIL" placeholder="Your email address for our newsletter" required />
+        <button type="submit" class="btn btn-gold">Subscribe</button>
+      </form>
     </div>
-    
-    <div class="footer-bottom">
-      <p>&copy; 2025 RAHAMA Girl Child & Women Empowerment Initiative. All rights reserved.</p>
-      <p class="footer-tagline">Breaking barriers. Transforming lives. Building futures.</p>
+    <div><h3>Quick Links</h3><ul>
+      <li><a href="about.html">About Us</a></li><li><a href="projects.html">Our Projects</a></li><li><a href="Donors-and-Partners.html">Donors &amp; Partners</a></li>
+      <li><a href="news-events.html">News &amp; Events</a></li><li><a href="stories.html">Stories from the Field</a></li><li><a href="contact.html">Contact Us</a></li>
+      <li><a href="donate.html">Donate</a></li><li><a href="https://rahamaorg.github.io/appraisal-system/" target="_blank" rel="noopener">Staff Portal</a></li></ul></div>
+    <div><h3>Connect With Us</h3>
+      <div class="social">
+        <a href="https://www.facebook.com/rgcweinitiative/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/rgcwei/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/company/106340932/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/@rahamagcweinitiative4393" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.tiktok.com/@rahama.initiative" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="https://chat.whatsapp.com/GaFqMfCjJFiItCGnC9hp8u" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp community"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <p style="margin:14px 0 0"><a href="http://www.rgcweinitiative.blogspot.com" target="_blank" rel="noopener noreferrer">Visit our Blog</a></p>
     </div>
-  </footer>
+    <div class="bottom"><span>&copy; <span id="copyYear">2026</span> RAHAMA Girl Child &amp; Women Empowerment Initiative. All rights reserved.</span><span>Breaking barriers. Transforming lives. Building futures.</span></div>
+  </div></footer>
 
-  <!-- JavaScript -->
   <script>
-    // Mobile Menu Toggle
-    const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
-    const navLinks = document.querySelector('.nav-links');
-    
-    if (mobileMenuToggle) {
-      mobileMenuToggle.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-        mobileMenuToggle.classList.toggle('active');
-      });
-      
-      const navItems = document.querySelectorAll('.nav-links a');
-      navItems.forEach(item => {
-        item.addEventListener('click', () => {
-          navLinks.classList.remove('active');
-          mobileMenuToggle.classList.remove('active');
-        });
-      });
-    }
+    document.getElementById('copyYear').textContent = new Date().getFullYear();
+    (function () {
+      var btn = document.querySelector('.menu-btn'), nav = document.getElementById('mainNav');
+      btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); });
+      nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }); });
+    })();
+    (function () {
+      var els = document.querySelectorAll('[data-count]');
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target);
+        var el = e.target, text = el.textContent, num = parseFloat(text.replace(/[^0-9.]/g, '')), suf = text.replace(/[0-9.,]/g, ''), dec = /\./.test(text.replace(/[^0-9.]/g, '')), t0 = null;
+        function step(t) { t0 = t0 || t; var p = Math.min(1, (t - t0) / 1200), v = num * (1 - Math.pow(1 - p, 3)); el.textContent = p < 1 ? (dec ? v.toFixed(1) : Math.round(v).toLocaleString('en-US')) + suf : text; if (p < 1) requestAnimationFrame(step); }
+        requestAnimationFrame(step); }); }, { threshold: 0.5 });
+      els.forEach(function (el) { io.observe(el); });
+    })();
   </script>
 </body>
-</html>
 </html>
