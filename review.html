@@ -26,6 +26,7 @@ header .sub{font-size:.8rem;color:var(--ink-soft)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:900px){.steps{grid-template-columns:1fr}}
 .steps p{margin:4px 0 8px;font-size:.88rem}
 .pill.invited{background:#FEF6E0}
+.viewbar{margin:0 0 12px;gap:8px}
 nav.tabs{display:flex;gap:4px;max-width:1280px;margin:0 auto;padding:16px 20px 0}
 nav.tabs button{background:transparent;color:var(--ink);border:1px solid transparent;border-bottom:none;border-radius:6px 6px 0 0;font-family:var(--head)}
 nav.tabs button[aria-selected=true]{background:var(--paper);border-color:var(--line);color:var(--green)}
@@ -133,7 +134,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 const words = t => (t || "").trim().split(/\s+/).filter(Boolean).length;
 const LET = "ABCDEF";
-const D = { user: null, cfile: null, citems: null, sel: new Set(), log: [], pos: [], cands: [], qs: [], resp: [], ev: [], rev: [], blind: false, filter: "all", tab: "cands", qFilter: "any", showRemoved: false, parsed: null };
+const D = { user: null, cfile: null, citems: null, sel: new Set(), log: [], pos: [], cands: [], qs: [], resp: [], ev: [], rev: [], blind: false, filter: "all", tab: "cands", view: "current", batch: "", qFilter: "any", showRemoved: false, parsed: null };
 
 /* ---------- Auth ---------- */
 async function boot() {
@@ -237,14 +238,52 @@ function fillInvite(tpl, cands) {
     .replaceAll("{deadline}", dl.length === 1 && dl[0] ? dl[0] : "the date in this message");
 }
 
+/* ---- Archive: candidates invited together (same position and same "must start before" time) form one exam.
+   Once the exam has taken place for everyone in it (submitted, time up, or the start deadline passed without
+   starting), the whole group moves to Archived exams. Nothing is deleted: scores, answers and interviews are kept. */
+const batchKey = c => c.position + "|" + (c.available_until || "");
+function examOver(c) {
+  const now = Date.now();
+  if (c.status === "submitted") return true;
+  if (c.status === "in_progress") return !!(c.deadline_at && now > Date.parse(c.deadline_at));
+  return !!(c.available_until && now > Date.parse(c.available_until));
+}
+function batches() {
+  const g = {};
+  D.cands.forEach(c => (g[batchKey(c)] = g[batchKey(c)] || []).push(c));
+  return Object.entries(g).map(([key, cs]) => {
+    const subs = cs.filter(c => c.submitted_at).map(c => Date.parse(c.submitted_at));
+    const ends = cs.map(c => c.submitted_at || c.deadline_at || c.available_until).filter(Boolean).map(Date.parse);
+    return { key, cs, position: cs[0].position, until: cs[0].available_until, archived: cs.every(examOver),
+      submitted: cs.filter(c => c.status === "submitted").length, missed: cs.filter(c => c.status === "invited").length,
+      timeup: cs.filter(c => c.status === "in_progress").length, lastAt: ends.length ? Math.max(...ends) : null, firstSub: subs.length ? Math.min(...subs) : null };
+  });
+}
 function renderCands() {
-  const inPos = D.cands.filter(c => D.filter === "all" || c.position === D.filter);
+  const B = batches(), archKeys = new Set(B.filter(b => b.archived).map(b => b.key));
+  const nArch = D.cands.filter(c => archKeys.has(batchKey(c))).length, nCur = D.cands.length - nArch;
+  if (D.batch && !archKeys.has(D.batch)) D.batch = "";
+  const inView = D.cands.filter(c => (D.view === "archive") === archKeys.has(batchKey(c)) && (D.view !== "archive" || !D.batch || batchKey(c) === D.batch));
+  const inPos = inView.filter(c => D.filter === "all" || c.position === D.filter);
+  const archList = B.filter(b => b.archived && (D.filter === "all" || b.position === D.filter)).sort((a, b) => (b.lastAt || 0) - (a.lastAt || 0));
+  const viewBar = `<div class="toolbar viewbar"><button class="${D.view === "current" ? "" : "secondary"} small" data-view="current">Current (${nCur})</button><button class="${D.view === "archive" ? "" : "secondary"} small" data-view="archive">Archived exams (${nArch})</button></div>`;
   const list = inPos.map(c => ({ c, m: metrics(c) })).sort((a, b) => b.m.total - a.m.total || a.c.full_name.localeCompare(b.c.full_name));
   const toInvite = inPos.filter(c => c.status === "invited" && !c.invited_at && emailOk(c.email));
   const noPhone = inPos.filter(c => !phoneOk(c.phone) || !emailOk(c.email));
   const done = inPos.filter(c => c.status === "submitted").length, going = inPos.filter(c => c.status === "in_progress").length;
-  app.innerHTML = `<div class="tabbody">
-  <div class="panel">
+  const archPanel = `<div class="panel">
+    <div class="toolbar" style="justify-content:space-between"><h2 style="margin:0">Archived exams</h2>
+      <label>Showing <select id="flt"><option value="all">All positions</option>${posOptions(D.filter, false)}</select></label></div>
+    <p class="muted">An exam moves here once everyone invited together for it has finished: submitted, ran out of time, or did not start before the deadline. You can still open answers, score written questions, export results and shortlist for interviews.</p>
+    <div class="tablewrap"><table class="wide"><thead><tr><th>Position</th><th>Must start before</th><th>Ended</th><th class="num">Candidates</th><th class="num">Submitted</th><th class="num">Did not start</th><th></th></tr></thead><tbody>
+    ${archList.map(b => `<tr class="${D.batch === b.key ? "selected" : ""}"><td>${esc(posTitle(b.position))}</td><td>${b.until ? esc(fmtDate(b.until)) : '<span class="muted">no deadline</span>'}</td><td>${b.lastAt ? esc(fmtDate(b.lastAt)) : ""}</td>
+      <td class="num">${b.cs.length}</td><td class="num">${b.submitted}${b.timeup ? ` <span class="muted">+${b.timeup} time up</span>` : ""}</td><td class="num">${b.missed}</td>
+      <td><button class="small ${D.batch === b.key ? "" : "secondary"}" data-batch="${esc(b.key)}">${D.batch === b.key ? "Showing" : "Show"}</button></td></tr>`).join("") || `<tr><td colspan="7" class="muted">No exams have finished yet.</td></tr>`}
+    </tbody></table></div>
+    ${D.batch ? `<button class="small secondary" id="allBatches" style="margin-top:8px">Show all archived candidates</button>` : ""}
+  </div>`;
+  app.innerHTML = `<div class="tabbody">${viewBar}
+  ${D.view === "archive" ? archPanel : `<div class="panel">
     <div class="toolbar" style="justify-content:space-between"><h2 style="margin:0">Invite candidates</h2>
       <label>Showing <select id="flt"><option value="all">All positions</option>${posOptions(D.filter, false)}</select></label></div>
     <p>Everyone uses the same link and signs in with the email and phone number from their application. There are no individual links to send.</p>
@@ -256,9 +295,9 @@ function renderCands() {
     </div>
     ${noPhone.length ? `<div class="warnbox">${noPhone.length} candidate(s) are missing a valid email or phone number and cannot sign in: ${noPhone.slice(0, 8).map(c => esc(c.full_name)).join(", ")}${noPhone.length > 8 ? "…" : ""}. Click a name in the list below to fix it.</div>` : ""}
     <p class="muted" style="font-size:.85rem">Gmail sends to at most 500 people a day (2,000 on Google Workspace). For larger groups, send in batches or post the message in a WhatsApp group.</p>
-  </div>
+  </div>`}
   <div class="panel">
-    <div class="toolbar" style="justify-content:space-between"><h2 style="margin:0">Candidates <span class="muted" style="font-weight:400;font-size:.9rem">${inPos.length} added, ${going} in progress, ${done} submitted</span></h2>
+    <div class="toolbar" style="justify-content:space-between"><h2 style="margin:0">${D.view === "archive" ? "Archived candidates" : "Candidates"} <span class="muted" style="font-weight:400;font-size:.9rem">${D.view === "archive" ? `${inPos.length} shown, ${done} submitted` : `${inPos.length} added, ${going} in progress, ${done} submitted`}</span></h2>
       <div class="toolbar" style="margin:0"><label><input type="checkbox" id="blind" ${D.blind ? "checked" : ""}> Hide names while scoring</label>
       <button class="secondary small" id="reload">Refresh</button><button class="secondary small" id="csv">Export results</button></div></div>
     ${D.sel.size ? `<div class="bulkbar"><strong>${D.sel.size} selected</strong>
@@ -275,12 +314,12 @@ function renderCands() {
         <td class="num"><strong>${m.total}</strong></td><td class="num">${m.usedMin !== null ? m.usedMin + " min" : "–"}</td>
         <td class="num ${m.hidden >= 5 ? "flag" : m.hidden >= 2 ? "warnflag" : ""}">${m.hidden}×${m.awayMin ? ` (${m.awayMin} min)` : ""}</td>
         <td class="num ${m.pastes ? "warnflag" : ""}">${m.pastes}</td><td class="num ${m.lowTyped ? "flag" : ""}">${m.lowTyped}</td></tr>`).join("")
-        || `<tr><td colspan="11" class="muted">No candidates yet. Upload your list below.</td></tr>`}</tbody>
+        || `<tr><td colspan="11" class="muted">${D.view === "archive" ? "No archived candidates for this position." : nArch ? "No exams in progress. Finished exams are under Archived exams; upload a new list below to start another." : "No candidates yet. Upload your list below."}</td></tr>`}</tbody>
     </table></div>
     <p class="muted" style="margin-top:8px;font-size:.85rem">Tick candidates to edit, reopen, reset or remove several at once. Click a name to see answers and score. Flags are prompts for the interview, not proof.</p>
   </div>
   <div class="panel" id="detail" hidden></div>
-  <div class="panel">
+  ${D.view === "archive" ? "" : `<div class="panel">
     <h2>Upload candidate list</h2>
     <p class="muted">A spreadsheet (.xlsx or .csv) with name, email and phone columns. The Google Form responses export and the shortlist workbook both work as they are. You will see a preview before anything is saved.</p>
     <div class="grid2">
@@ -294,21 +333,24 @@ function renderCands() {
       </div>
     </div>
     <div id="cpreview"></div>
-  </div>
+  </div>`}
   <div class="panel"><details><summary><strong>Activity log</strong> <span class="muted">(${D.log.length} actions: edits, reopens, resets, removals)</span></summary>
     <div class="toolbar" style="margin-top:10px"><button class="small secondary" id="dlArchive">Download archived attempts (JSON)</button><span class="muted" style="font-size:.85rem">Answers from reset or removed attempts are kept here, never deleted.</span></div>
     <div class="tablewrap" style="max-height:360px;overflow:auto"><table><thead><tr><th>When</th><th>By</th><th>Action</th><th>Candidate</th><th>Reason / change</th></tr></thead><tbody>
     ${D.log.slice(0, 300).map(l => `<tr><td style="white-space:nowrap">${esc(fmtDate(l.at))}</td><td>${esc(l.admin_email || "")}</td><td>${esc(l.action)}</td><td>${esc(l.candidate_name || "")}</td>
       <td>${esc(l.reason || "")}${l.action === "edit" && l.detail && l.detail.changes ? `<span class="muted">${esc(Object.keys(l.detail.changes).join(", "))}</span>` : ""}${l.action === "reopen" && l.detail ? ` <span class="muted">(+${esc(l.detail.minutes)} min)</span>` : ""}</td></tr>`).join("") || `<tr><td colspan="5" class="muted">No actions yet.</td></tr>`}
     </tbody></table></div></details></div></div>`;
-  $("flt").onchange = e => { D.filter = e.target.value; D.sel.clear(); renderCands(); };
+  $("flt").onchange = e => { D.filter = e.target.value; D.batch = ""; D.sel.clear(); renderCands(); };
+  app.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { D.view = b.dataset.view; D.batch = ""; D.sel.clear(); renderCands(); });
+  app.querySelectorAll("[data-batch]").forEach(b => b.onclick = () => { D.batch = D.batch === b.dataset.batch ? "" : b.dataset.batch; D.sel.clear(); renderCands(); });
+  if ($("allBatches")) $("allBatches").onclick = () => { D.batch = ""; renderCands(); };
   $("blind").onchange = e => { D.blind = e.target.checked; renderCands(); };
   $("reload").onclick = async () => { await loadAll(); renderCands(); };
   $("csv").onclick = () => exportResults(list);
-  $("cpLink").onclick = e => copyText(CONFIG.PORTAL_URL, e.target);
-  $("cpMsg").onclick = e => copyText(`Subject: ${fillInvite(CONFIG.INVITE_SUBJECT, inPos)}\n\n${fillInvite(CONFIG.INVITE_BODY, inPos)}`, e.target);
-  $("cpEmails").onclick = e => copyText(toInvite.map(c => c.email.trim()).join(", "), e.target);
-  $("markInv").onclick = async e => {
+  if ($("cpLink")) $("cpLink").onclick = e => copyText(CONFIG.PORTAL_URL, e.target);
+  if ($("cpMsg")) $("cpMsg").onclick = e => copyText(`Subject: ${fillInvite(CONFIG.INVITE_SUBJECT, inPos)}\n\n${fillInvite(CONFIG.INVITE_BODY, inPos)}`, e.target);
+  if ($("cpEmails")) $("cpEmails").onclick = e => copyText(toInvite.map(c => c.email.trim()).join(", "), e.target);
+  if ($("markInv")) $("markInv").onclick = async e => {
     if (!confirm(`Mark ${toInvite.length} candidate(s) as invited? Do this after you have sent the message.`)) return;
     const t = new Date().toISOString();
     const { error } = await sb.from("asmt_candidates").update({ invited_at: t }).in("id", toInvite.map(c => c.id));
@@ -321,9 +363,9 @@ function renderCands() {
   if ($("selClear")) $("selClear").onclick = () => { D.sel.clear(); renderCands(); };
   app.querySelectorAll(".bulkbar [data-act]").forEach(b => b.onclick = () => openAction(b.dataset.act, [...D.sel]));
   $("dlArchive").onclick = downloadArchive;
-  $("cfile").onchange = readCandidateFile;
-  $("cpos").onchange = () => D.cfile && buildCandidatePreview();
-  if (D.cfile) buildCandidatePreview();
+  if ($("cfile")) $("cfile").onchange = readCandidateFile;
+  if ($("cpos")) $("cpos").onchange = () => D.cfile && buildCandidatePreview();
+  if (D.cfile && $("cpreview")) buildCandidatePreview();
 }
 async function copyText(text, btn) {
   try { await navigator.clipboard.writeText(text); const o = btn.textContent; btn.textContent = "Copied"; setTimeout(() => btn.textContent = o, 1400); }
