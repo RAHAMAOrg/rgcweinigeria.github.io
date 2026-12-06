@@ -325,6 +325,8 @@
     @media (prefers-reduced-motion: reduce){ .rv{opacity:1;transform:none;transition:none} .ph-photo img{animation:none} .card .ph img{transition:none} }
 
     nav.main a{white-space:nowrap}
+    /* Projects banner: trim this photo from the bottom so the women's heads stay in the frame */
+    .ph-photo img[src="garden-harvest.jpg"]{object-position:50% 12%}
     /* ===== More movement on the home page ===== */
     /* the words of each slide rise in, one after another, every time the slide changes */
     .slide[aria-hidden="false"] .slide-text>*{animation:slideUp .8s cubic-bezier(.22,.61,.36,1) both}
