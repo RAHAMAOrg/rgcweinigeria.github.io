@@ -45,7 +45,7 @@
   <main id="main-content">
     <section class="page-hero">
       <div class="ph-text"><p class="kicker">Contact Us</p><h1>Contact Us</h1><p>We'd love to hear from you</p></div>
-      <div class="ph-photo"><img src="photos/girls-skills-session.jpg" alt="Girls working together at a RAHAMA skills session" /></div>
+      <div class="ph-photo"><img src="girls-skills-session.jpg" alt="Girls working together at a RAHAMA skills session" /></div>
     </section>
     <section class="pad"><div class="wrap">
       <div class="sec-head"><div><p class="kicker">Get in Touch With RAHAMA</p><h2>How to Reach Us</h2></div></div>
@@ -138,6 +138,14 @@
       btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); });
       nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }); });
     })();
+    // Sections rise in gently as they scroll into view (skipped for people who turn motion off)
+    window.rpReveal = function (root) {
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var els = (root || document).querySelectorAll('.sec-head,.card,.pillar,.box,.vcard,.pcard,.area-head,.story-grid,.logo-tiles>div,.form,.li,.lead');
+      var io = window.__rvIO || (window.__rvIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); window.__rvIO.unobserve(e.target); } }); }, { rootMargin: '0px 0px -40px 0px' }));
+      els.forEach(function (el, i) { if (el.classList.contains('rv') || el.closest('.slides,.modal')) return; var r = el.getBoundingClientRect(); if (r.top < innerHeight) return; el.classList.add('rv'); el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+    };
+    window.rpReveal();
   </script>
 </body>
 </html>

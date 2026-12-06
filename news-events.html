@@ -45,7 +45,7 @@
   <main id="main-content">
     <section class="page-hero">
       <div class="ph-text"><p class="kicker">News &amp; Events</p><h1>News &amp; Events</h1><p>Stay connected with our latest updates and opportunities</p></div>
-      <div class="ph-photo"><img src="photos/community-session-vests.jpg" alt="RAHAMA field staff in vests running a community session with women and children" /></div>
+      <div class="ph-photo"><img src="community-session-vests.jpg" alt="RAHAMA field staff in vests running a community session with women and children" /></div>
     </section>
     <section class="pad"><div class="wrap">
       <div class="sec-head"><div><p class="kicker">Latest</p><h2>What's Happening at RAHAMA</h2></div><a href="stories.html" class="btn btn-gold">Read Stories from the Field <i class="fas fa-feather-pointed" aria-hidden="true"></i></a></div>
@@ -196,16 +196,51 @@
       nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }); });
     })();
     (function () {
-      var chips = document.querySelectorAll('.chip'), cards = document.querySelectorAll('#newsGrid .card'), empty = document.getElementById('newsEmpty');
-      chips.forEach(function (c) { var f = c.dataset.filter, n = f === 'all' ? cards.length : document.querySelectorAll('#newsGrid .card[data-category~="' + f + '"]').length;
-        var s = document.createElement('span'); s.className = 'n'; s.textContent = '(' + n + ')'; c.appendChild(s); if (!n) c.hidden = true; });
+      // Posts come from the Staff Portal (Website News & Events). The cards written in this page are shown if the portal cannot be reached.
+      var URL = 'https://wdondphcmnhdslcypeya.supabase.co/rest/v1/public_website_news?select=*&order=sort_date.desc,published_at.desc';
+      var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indkb25kcGhjbW5oZHNsY3lwZXlhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg5MDA3MDcsImV4cCI6MjA4NDQ3NjcwN30.wIisWHb3w4cSGZIB4f3q0Z6lboidH6SzL7oGToGdnsw';
+      var grid = document.getElementById('newsGrid'), chips = document.querySelectorAll('.chip'), empty = document.getElementById('newsEmpty');
+      var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+      var d = function (x) { return x ? new Date(x + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'numeric', year: '2-digit' }) : ''; };
+      var LAB = { news: 'News', event: 'Event', campaign: 'Campaign', blog: 'Blog Post', documentary: 'Documentary', job: 'Job Opening' };
+      var safeUrl = function (u) { return /^(https?:\/\/|mailto:|[a-z0-9_-]+\.html)/i.test(u || '') ? u : ''; };
+      function card(n) {
+        var link = safeUrl(n.link_url), ext = /^https?:/i.test(link), tgt = ext ? ' target="_blank" rel="noopener noreferrer"' : '';
+        var when = n.category === 'job' && n.closes_on ? 'Deadline: ' + d(n.closes_on) : d(n.event_date);
+        var ticks = String(n.highlights || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+        return '<article class="card" data-category="' + esc(n.category) + '"><div class="ph"><span class="badge' + (n.category === 'job' ? '' : ' dark') + '">' + esc(LAB[n.category] || 'News') + '</span>' +
+          (n.urgent ? '<span class="flag">Urgent</span>' : '') + (when ? '<span class="when"><i class="fas fa-calendar-alt" aria-hidden="true"></i> ' + esc(when) + '</span>' : '') +
+          (n.category === 'documentary' && link ? '<a class="play" href="' + esc(link) + '"' + tgt + ' aria-label="Watch: ' + esc(n.title) + '"><i class="fas fa-play" aria-hidden="true"></i></a>' : '') +
+          (n.image_url ? '<img src="' + esc(n.image_url) + '" alt="' + esc(n.title) + '" loading="lazy">' : '') + '</div>' +
+          '<div class="bd"><h3>' + esc(n.title) + '</h3><p>' + esc(n.summary) + '</p>' + (ticks.length ? '<ul class="ticks">' + ticks.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
+          (link ? '<div class="row"><a href="' + esc(link) + '"' + tgt + ' class="btn ' + (n.category === 'job' ? 'btn-gold' : 'btn-line') + '">' + esc(n.link_label || (n.category === 'job' ? 'Apply Now' : n.category === 'documentary' ? 'Watch Now' : 'Read more')) + ' <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>' : '') +
+          '</div></article>';
+      }
+      function setup() {
+        var cards = grid.querySelectorAll('.card');
+        chips.forEach(function (c) { var f = c.dataset.filter, n = f === 'all' ? cards.length : grid.querySelectorAll('.card[data-category~="' + f + '"]').length;
+          var s = c.querySelector('.n') || c.appendChild(document.createElement('span')); s.className = 'n'; s.textContent = '(' + n + ')'; c.hidden = !n && f !== 'all'; });
+      }
       function show(f) { var shown = 0;
         chips.forEach(function (c) { var on = c.dataset.filter === f; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); });
-        cards.forEach(function (card) { var ok = f === 'all' || card.dataset.category.split(' ').indexOf(f) >= 0; card.hidden = !ok; if (ok) shown++; });
+        grid.querySelectorAll('.card').forEach(function (card) { var ok = f === 'all' || card.dataset.category.split(' ').indexOf(f) >= 0; card.hidden = !ok; if (ok) shown++; });
         empty.style.display = shown ? 'none' : 'block'; }
       chips.forEach(function (c) { c.addEventListener('click', function () { show(c.dataset.filter); }); });
       document.querySelector('[data-all]').addEventListener('click', function (e) { e.preventDefault(); show('all'); });
+      setup();
+      fetch(URL, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rows) {
+        if (!Array.isArray(rows) || !rows.length) return;
+        grid.innerHTML = rows.map(card).join(''); setup(); show('all'); if (window.rpReveal) window.rpReveal(grid);
+      }).catch(function () {});
     })();
+    // Sections rise in gently as they scroll into view (skipped for people who turn motion off)
+    window.rpReveal = function (root) {
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var els = (root || document).querySelectorAll('.sec-head,.card,.pillar,.box,.vcard,.pcard,.area-head,.story-grid,.logo-tiles>div,.form,.li,.lead');
+      var io = window.__rvIO || (window.__rvIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); window.__rvIO.unobserve(e.target); } }); }, { rootMargin: '0px 0px -40px 0px' }));
+      els.forEach(function (el, i) { if (el.classList.contains('rv') || el.closest('.slides,.modal')) return; var r = el.getBoundingClientRect(); if (r.top < innerHeight) return; el.classList.add('rv'); el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+    };
+    window.rpReveal();
   </script>
 </body>
 </html>
