@@ -102,15 +102,11 @@
       </div>
     </section>
 
-    <section class="with" aria-label="Working with"><div class="wrap">
-      <strong>Working with</strong>
-      <img src="KNSG.jpg" alt="Kano State Government" loading="lazy" />
-      <img src="KSACA.png" alt="Kano State Agency for the Control of AIDS" loading="lazy" />
-      <img src="ministryhealth.png" alt="Federal Ministry of Health Nigeria" loading="lazy" />
-      <img src="KSPHCA.jpeg" alt="Katsina State Primary Healthcare Agency" loading="lazy" />
-      <img src="KTGT.jpeg" alt="Katsina State Government" loading="lazy" />
-    </div></section>
 
+    <section class="latest" id="latestStrip" hidden><div class="wrap">
+      <div class="sec-head"><div><p class="kicker">Latest from RAHAMA</p><h2>What's new</h2></div><a href="news-events.html" style="font-weight:700">All news &amp; events →</a></div>
+      <div class="latest-list" id="latestList"></div>
+    </div></section>
     <section class="mission"><div class="wrap">
       <div><p class="kicker">Our Mission</p><h2>Education, health and economic independence for those left behind</h2></div>
       <p class="lead">Our mission is to advocate, promote quality education, capacity building programs, economic empowerment and health interventions to vulnerable women, youths and deprived children in Nigeria through Research, Advocacy and Innovation.</p>
@@ -136,10 +132,10 @@
     <section class="pad" style="padding-top:0"><div class="wrap">
       <div class="sec-head"><h2>Featured Projects</h2><a href="projects.html" style="font-weight:700">All projects →</a></div>
       <div class="cards">
-        <article class="card"><div class="ph"><span class="badge">Active</span><img src="photos/muac-screening.jpg" alt="A RAHAMA field officer screening a child for malnutrition with a MUAC tape" loading="lazy" /></div>
+        <article class="card"><div class="ph"><span class="badge">Active</span><img src="muac-screening.jpg" alt="A RAHAMA field officer screening a child for malnutrition with a MUAC tape" loading="lazy" /></div>
           <div class="bd"><h3>Community Health &amp; Nutrition (ECHO HIP)</h3><p>Malnutrition screening and referral, infant and young child feeding, cooking demonstrations and community gardens in Zango and Kankia LGAs, Katsina State, funded by EU Humanitarian Aid.</p>
           <div class="row"><a href="projects.html#echo-hip" class="btn btn-line">Learn More</a><a href="donate.html" class="btn btn-gold">Support This Project</a></div></div></article>
-        <article class="card"><div class="ph"><span class="badge">Active</span><img src="photos/fifsan-banner.jpg" alt="FIFSAN Food Security and Nutrition project banner in Sandamu LGA" loading="lazy" /></div>
+        <article class="card"><div class="ph"><span class="badge">Active</span><img src="fifsan-banner.jpg" alt="FIFSAN Food Security and Nutrition project banner in Sandamu LGA" loading="lazy" /></div>
           <div class="bd"><h3>Food Security &amp; Nutrition (FIFSAN)</h3><p>Livelihoods, vocational skills and community gardens for vulnerable households in Sandamu LGA, Katsina State, with case finding and referral of malnourished children. Funded by France.</p>
           <div class="row"><a href="projects.html#fifsan" class="btn btn-line">Learn More</a><a href="donate.html" class="btn btn-gold">Support This Project</a></div></div></article>
         <article class="card"><div class="ph"><span class="badge">Active</span><img src="gepp.jpeg" alt="Girls' Education and Protection Program" loading="lazy" /></div>
@@ -280,6 +276,31 @@
         sec.hidden = false;
       }).catch(function () {});
     })();
+
+    // Latest strip: the two newest website posts and the newest field story, from the Staff Portal
+    (function () {
+      var B = 'https://wdondphcmnhdslcypeya.supabase.co/rest/v1/';
+      var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indkb25kcGhjbW5oZHNsY3lwZXlhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg5MDA3MDcsImV4cCI6MjA4NDQ3NjcwN30.wIisWHb3w4cSGZIB4f3q0Z6lboidH6SzL7oGToGdnsw';
+      var get = function (q) { return fetch(B + q, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }); };
+      var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+      var d = function (x) { return x ? new Date(String(x).length === 10 ? x + 'T12:00:00' : x).toLocaleDateString('en-GB', { day: 'numeric', month: 'numeric', year: '2-digit' }) : ''; };
+      var LAB = { news: 'News', event: 'Event', campaign: 'Campaign', blog: 'Blog', documentary: 'Documentary', job: 'Job opening' };
+      Promise.all([get('public_website_news?select=*&order=sort_date.desc,published_at.desc&limit=2'), get('public_field_stories?select=id,title,public_photo_url,published_at,location&order=published_at.desc&limit=1')]).then(function (res) {
+        var items = (Array.isArray(res[0]) ? res[0] : []).map(function (n) { return { tag: LAB[n.category] || 'News', title: n.title, img: n.image_url, date: n.category === 'job' && n.closes_on ? 'Apply by ' + d(n.closes_on) : d(n.event_date), href: 'news-events.html' }; })
+          .concat((Array.isArray(res[1]) ? res[1] : []).map(function (s) { return { tag: 'Story from the field', title: s.title, img: s.public_photo_url, date: [s.location, d(s.published_at)].filter(Boolean).join(' · '), href: 'stories.html?story=' + encodeURIComponent(s.id) }; }));
+        if (!items.length) return;
+        document.getElementById('latestList').innerHTML = items.map(function (i) { return '<a class="li" href="' + esc(i.href) + '"><span class="th">' + (i.img ? '<img src="' + esc(i.img) + '" alt="" loading="lazy">' : '') + '</span><span><span class="tag">' + esc(i.tag) + '</span><h3>' + esc(i.title) + '</h3><span class="dt">' + esc(i.date) + '</span></span></a>'; }).join('');
+        document.getElementById('latestStrip').hidden = false;
+      });
+    })();
+    // Sections rise in gently as they scroll into view (skipped for people who turn motion off)
+    window.rpReveal = function (root) {
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var els = (root || document).querySelectorAll('.sec-head,.card,.pillar,.box,.vcard,.pcard,.area-head,.story-grid,.logo-tiles>div,.form,.li,.lead');
+      var io = window.__rvIO || (window.__rvIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); window.__rvIO.unobserve(e.target); } }); }, { rootMargin: '0px 0px -40px 0px' }));
+      els.forEach(function (el, i) { if (el.classList.contains('rv') || el.closest('.slides,.modal')) return; var r = el.getBoundingClientRect(); if (r.top < innerHeight) return; el.classList.add('rv'); el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+    };
+    window.rpReveal();
   </script>
 </body>
 </html>
