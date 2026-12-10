@@ -974,7 +974,13 @@ function renderInterviews() {
     <p class="muted">Everyone uses one link, <strong>${esc(CONFIG.INTERVIEW_URL)}</strong>, and signs in with their Staff Portal email and password. Only people listed here and ticked <em>Active</em> can get in; untick to switch someone off. They see only their own scores.</p>
     <div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Positions</th><th class="num">Submitted (this position)</th><th>Invite</th><th>Active</th></tr></thead><tbody>
     ${D.iv.pans.map(p => { const mine = D.iv.scores.filter(s => s.panelist_id === p.id && s.submitted_at && rows.some(r => r.c.id === s.iv_candidate_id)).length;
-      return `<tr><td>${esc(p.name)}</td><td>${esc(p.email || "")}</td><td style="font-size:.85rem">${!p.positions || !p.positions.length ? "All positions" : p.positions.map(posTitle).map(esc).join(", ")}</td>
+      const allPos = !p.positions || !p.positions.length, here = allPos || p.positions.includes(pos);
+      return `<tr${here ? "" : ' style="opacity:.6"'}><td>${esc(p.name)}</td><td>${esc(p.email || "")}</td><td style="font-size:.85rem">${allPos ? "All positions" : p.positions.map(posTitle).map(esc).join(", ")}${here ? "" : ` <span class="muted">(not on this position)</span>`}
+        <details style="margin-top:4px"><summary style="cursor:pointer;color:#1f6b45;font-weight:600">Change positions</summary>
+          <div style="margin-top:6px;display:flex;flex-direction:column;gap:3px">
+            <label><input type="checkbox" data-pall="${p.id}" ${allPos ? "checked" : ""}> All positions</label>
+            ${D.pos.map(ps => `<label><input type="checkbox" data-ppos="${p.id}" value="${esc(ps.code)}" ${!allPos && p.positions.includes(ps.code) ? "checked" : ""} ${allPos ? "disabled" : ""}> ${esc(ps.title)}</label>`).join("")}
+            <button class="small" data-psave="${p.id}" style="align-self:flex-start;margin-top:4px">Save positions</button></div></details></td>
       <td class="num">${mine}/${rows.length}</td><td><button class="small secondary" data-pmsg="${p.id}">Copy message</button></td>
       <td><input type="checkbox" data-pact="${p.id}" ${p.active ? "checked" : ""}></td></tr>`; }).join("") || `<tr><td colspan="6" class="muted">No panel members yet.</td></tr>`}</tbody></table></div>
     <div class="toolbar" style="margin-top:12px"><input id="pnName" placeholder="Name" style="min-width:180px"><input id="pnEmail" type="email" placeholder="Staff Portal email" style="min-width:200px">
@@ -1076,9 +1082,29 @@ function ivBind(pos, rows, crit, panel) {
   $("pnAdd").onclick = async () => {
     const n = $("pnName").value.trim(), em = $("pnEmail").value.trim();
     if (!n || !emailOk(em)) return msg("pnMsg", "Enter the name and the email they use for the Staff Portal.", true);
-    if (D.iv.pans.some(p => (p.email || "").toLowerCase() === em.toLowerCase())) return msg("pnMsg", "This email is already on the panel list.", true);
+    const ex = D.iv.pans.find(p => (p.email || "").toLowerCase() === em.toLowerCase());
+    if (ex) {   // already a panel member: add this position to the ones they already cover
+      const allNow = !ex.positions || !ex.positions.length;
+      if (allNow) return msg("pnMsg", `${ex.name} already covers all positions.`, true);
+      const next = $("pnScope").value === "all" ? [] : [...new Set([...ex.positions, pos])];
+      if (next.length && next.length === ex.positions.length) return msg("pnMsg", `${ex.name} is already on the panel for ${posTitle(pos)}.`, true);
+      const { error } = await sb.from("asmt_iv_panelists").update({ positions: next, active: true }).eq("id", ex.id);
+      if (error) return msg("pnMsg", error.message, true); await reload(); return; }
     const { error } = await sb.from("asmt_iv_panelists").insert({ name: n, email: em, positions: $("pnScope").value === "all" ? [] : [pos] });
     if (error) return msg("pnMsg", error.message, true); await reload(); };
+  app.querySelectorAll("[data-pall]").forEach(cb => cb.onchange = () => {
+    app.querySelectorAll(`[data-ppos="${cb.dataset.pall}"]`).forEach(x => { x.disabled = cb.checked; }); });
+  app.querySelectorAll("[data-psave]").forEach(b => b.onclick = async () => {
+    const id = b.dataset.psave, all = app.querySelector(`[data-pall="${id}"]`).checked;
+    const picked = [...app.querySelectorAll(`[data-ppos="${id}"]`)].filter(x => x.checked).map(x => x.value);
+    if (!all && !picked.length) { alert("Tick at least one position, or All positions. To stop someone scoring altogether, untick Active."); return; }
+    const pan = D.iv.pans.find(p => p.id === id);
+    const dropped = (pan.positions && pan.positions.length ? pan.positions : D.pos.map(p => p.code)).filter(c => !all && !picked.includes(c));
+    const scored = D.iv.scores.filter(sc => sc.panelist_id === id && D.iv.cands && D.iv.cands.some(c => c.id === sc.iv_candidate_id && dropped.includes(c.position))).length;
+    if (scored && !confirm(`${pan.name} has already scored ${scored} candidate(s) for a position you are removing. Their scores are kept, but they will no longer see those candidates. Continue?`)) return;
+    b.disabled = true;
+    const { error } = await sb.from("asmt_iv_panelists").update({ positions: all ? [] : picked }).eq("id", id);
+    if (error) { b.disabled = false; return alert(error.message); } await reload(); });
   // scoresheet
   if ($("ivStd")) $("ivStd").onclick = async () => {
     const { error } = await sb.from("asmt_iv_criteria").insert(IV_STANDARD.map(([name, related, weight], i) => ({ position: pos, name, related, weight, sort: i + 1 })));
